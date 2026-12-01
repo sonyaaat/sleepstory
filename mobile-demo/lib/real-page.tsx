@@ -15,6 +15,9 @@ const load = {
   patient: () => import("@/app/(demo)/patient/page"),
   checkin: () => import("@/app/(demo)/patient/checkin/page"),
   onboarding: () => import("@/app/(demo)/patient/onboarding/page"),
+  habits: () => import("@/app/(demo)/patient/habits/page"),
+  habitCard: () => import("@/app/(demo)/patient/habits/[card]/page"),
+  mySnapshot: () => import("@/app/(demo)/patient/snapshot/page"),
   provider: () => import("@/app/(demo)/provider/page"),
   snapshot: () => import("@/app/(demo)/provider/snapshot/[id]/page"),
 };
@@ -31,6 +34,15 @@ async function render(page: PageName, query: URLSearchParams, id: string | undef
       return (await load.checkin()).default({ searchParams: Promise.resolve({ mode: query.get("mode") ?? undefined }) });
     case "onboarding":
       return (await load.onboarding()).default();
+    case "habits":
+      return (await load.habits()).default();
+    case "habitCard":
+      return (await load.habitCard()).default({
+        params: Promise.resolve({ card: id ?? "" }),
+        searchParams: Promise.resolve({ from: query.get("from") ?? undefined }),
+      });
+    case "mySnapshot":
+      return (await load.mySnapshot()).default();
     case "provider":
       return (await load.provider()).default();
     case "snapshot":

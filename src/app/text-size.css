@@ -1,0 +1,5 @@
+/* "Larger text" on the patient screens (src/lib/text-size.ts). Most sizes in the app are fixed in px, so the
+   patient screen is zoomed as a whole instead of changing the root font size. Colours and fonts don't change. */
+html[data-text-size="large"] [data-shell="patient"] {
+  zoom: 1.15;
+}

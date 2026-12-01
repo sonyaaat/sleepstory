@@ -3,7 +3,7 @@
 
 import { todayISO } from "@/core/time";
 import { seedPatients } from "./seed";
-import { getState, setState, type StoredPatient, type StoredSession } from "./store";
+import { STATE_VERSION, getState, setState, type StoredPatient, type StoredSession } from "./store";
 
 export type SessionKind = "maya" | "self";
 
@@ -27,7 +27,7 @@ const toSession = (s: StoredSession) => ({ id: s.id, kind: s.kind, today: s.toda
 export async function createSession(kind: SessionKind) {
   const today = todayISO();
   const session: StoredSession = { id: newId(), kind, today, createdAt: new Date().toISOString() };
-  setState({ v: 1, session, patients: seed(kind, today) });
+  setState({ v: STATE_VERSION, session, patients: seed(kind, today) });
   await logEvent(session.id, "session_started", { kind });
   return toSession(session);
 }
@@ -43,7 +43,7 @@ export async function resetSession(sessionId: string) {
   const s = getState().session;
   if (s?.id !== sessionId) return;
   const today = todayISO();
-  setState({ v: 1, session: { ...s, today }, patients: seed(s.kind, today) });
+  setState({ v: STATE_VERSION, session: { ...s, today }, patients: seed(s.kind, today) });
   await logEvent(sessionId, "session_reset");
 }
 

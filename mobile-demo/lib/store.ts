@@ -1,6 +1,7 @@
 // The phone's own copy of the demo data: one session per phone (DEMO-03), kept in localStorage so a
 // refresh doesn't lose it. If storage is blocked (some private windows), it lives in memory instead.
 
+import type { HabitTrial } from "@/core/habit-trials";
 import type { Medication } from "@/core/medications";
 import type { IsiAnswers, Screening } from "@/core/questionnaires";
 import type { Night } from "@/core/schema";
@@ -32,22 +33,30 @@ export interface StoredPatient {
   watchConnected: boolean;
   medications: Medication[];
   nights: Night[];
+  /** Habit cards (HAB-08). Missing in data saved by an older version of the demo. */
+  trials?: HabitTrial[];
 }
 
+/**
+ * Version of the saved data. 2 added habit cards: a phone that saved version 1 starts a fresh demo,
+ * so testers see Maya's cards without pressing Reset.
+ */
+export const STATE_VERSION = 2;
+
 export interface DemoState {
-  v: 1;
+  v: typeof STATE_VERSION;
   session: StoredSession | null;
   patients: StoredPatient[];
 }
 
 const KEY = "sleepstory-demo";
-const EMPTY: DemoState = { v: 1, session: null, patients: [] };
+const EMPTY: DemoState = { v: STATE_VERSION, session: null, patients: [] };
 
 function load(): DemoState {
   if (typeof window === "undefined") return EMPTY;
   try {
     const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as DemoState | null;
-    return saved?.v === 1 && Array.isArray(saved.patients) ? saved : EMPTY;
+    return saved?.v === STATE_VERSION && Array.isArray(saved.patients) ? saved : EMPTY;
   } catch {
     return EMPTY;
   }

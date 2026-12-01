@@ -3,6 +3,8 @@
 
 import type { IsiAnswers, Screening } from "@/core/questionnaires";
 import type { Medication } from "@/core/medications";
+import { TRIAL_DAYS, cardById, type CardId } from "@/core/habit-cards";
+import type { HabitTrial } from "@/core/habit-trials";
 import type { HabitKey, Night, SleepAid, WokeReason } from "@/core/schema";
 import { NightSchema } from "@/core/schema";
 import { nightMetrics, WATCH_MISMATCH_MIN } from "@/core/metrics";
@@ -25,6 +27,8 @@ export interface DemoPatient {
   /** Entered at registration in the real app (ONB-04); pre-filled for the demo. */
   medications: Medication[];
   nights: Night[];
+  /** Habit cards tried (HAB-08). */
+  trials: HabitTrial[];
 }
 
 export interface UsualDay {
@@ -248,6 +252,37 @@ export function mayaNights(today: string, seed = 21): Night[] {
   return nights.filter((n) => n.date !== missed);
 }
 
+// Maya's habit cards (HAB-08), in days before today: Caffeine Cutoff in weeks 5-6, kept, and Block Blue Light
+// since 5 evenings ago, so a tester sees a finished card and one in progress. Both cards avoid a habit with a
+// diary chip, so the ticks come from her own nights and always agree with them.
+const MAYA_KEPT_CARD_START = -28;
+const MAYA_OPEN_CARD_START = -5;
+
+function trialFromDiary(card: CardId, startDate: string, last: string, nights: Night[], rest: Partial<HabitTrial>): HabitTrial {
+  const c = cardById(card);
+  const link = c.link;
+  const checks: Record<string, boolean> = {};
+  if (link?.kind === "avoid") {
+    for (const n of nights) if (n.date >= startDate && n.date <= last) checks[n.date] = !n.habits.includes(link.habit);
+  }
+  return { id: `${card}:${startDate}`, card, startDate, plan: c.plan, source: "self", checks, outcome: null, endedOn: null, hard: null, ...rest };
+}
+
+export function mayaTrials(today: string, nights: Night[]): HabitTrial[] {
+  const kept = addDays(today, MAYA_KEPT_CARD_START);
+  const open = addDays(today, MAYA_OPEN_CARD_START);
+  return [
+    // Suggested by her diary (late caffeine came before worse nights); she found it easy and kept it.
+    trialFromDiary("caffeine-cutoff", kept, addDays(kept, TRIAL_DAYS - 1), nights, {
+      source: "diary",
+      outcome: "kept",
+      endedOn: addDays(kept, TRIAL_DAYS),
+      hard: 1,
+    }),
+    trialFromDiary("block-blue-light", open, addDays(today, -1), nights, {}),
+  ];
+}
+
 /** A lighter, generic dataset for the extra students in the provider list. */
 function lightNights(today: string, seed: number, count: number, baseSol: number, baseWaso: number): Night[] {
   const r = rng(seed);
@@ -311,6 +346,7 @@ export function mayaPatient(today: string): DemoPatient {
       { name: "Melatonin", kind: "melatonin", startedBy: "self", plan: null },
     ],
     nights,
+    trials: mayaTrials(today, nights),
   };
 }
 
@@ -342,6 +378,7 @@ export function extraPatients(today: string): DemoPatient[] {
       watchConnected: false,
       medications: [],
       nights: lightNights(today, 7, 21, 30, 25),
+      trials: [],
     },
   ];
 }

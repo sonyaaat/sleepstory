@@ -24,7 +24,12 @@ export function Logo({ className }: { className?: string }) {
 export const SHELL = "mx-auto flex min-h-[calc(100dvh-49px)] w-full max-w-md flex-col px-5 pt-4 pb-6 sm:px-6 sm:pt-8 sm:pb-10";
 
 export function PatientShell({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <main className={cn(SHELL, className)}>{children}</main>;
+  // data-shell: the "Larger text" setting scales the patient screens (src/app/text-size.css).
+  return (
+    <main data-shell="patient" className={cn(SHELL, className)}>
+      {children}
+    </main>
+  );
 }
 
 /** The screen's main action, pinned to the bottom so it's always in reach; content scrolls under it. */

@@ -14,9 +14,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { BottomBar, MoonMark, MorningDots, PatientShell, SHELL, SoftCard } from "@/components/brand";
+import { CARD_LOOK, CardBadge } from "@/components/habits/card-look";
+import { IconBadge, type Tone } from "@/components/tone";
 import { answerWatch, logClientEvent, saveCheckin, type CheckinResult } from "@/app/actions";
 import type { ExtractionResult } from "@/adapters/llm/types";
 import { followUpQuestion, STREAK_MILESTONES, type DayStreak, type UsualTimes } from "@/core/checkin";
+import { TRIAL_DAYS, cardById, type CardId } from "@/core/habit-cards";
+import { cardAnswer, habitsAfterAnswer } from "@/core/habit-trials";
 import { MEDICINE_SAFETY_LINE } from "@/core/medications";
 import { consistencyIssues } from "@/core/metrics";
 import {
@@ -44,28 +48,6 @@ type Step = "voice" | "type" | "review" | "extras" | "done";
 type Values = Partial<Record<DiaryFieldKey, FieldValue>>;
 type Saved = Extract<CheckinResult, { ok: true }>;
 
-/** One colour per idea, used on every check-in screen so the same thing always looks the same. */
-const TONE = {
-  bed: "bg-indigo-100 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300",
-  asleep: "bg-sky-100 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300",
-  night: "bg-violet-100 text-violet-600 dark:bg-violet-400/15 dark:text-violet-300",
-  wake: "bg-orange-100 text-orange-600 dark:bg-orange-400/15 dark:text-orange-300",
-  pill: "bg-rose-100 text-rose-600 dark:bg-rose-400/15 dark:text-rose-300",
-  day: "bg-teal-100 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
-  provider: "bg-blue-100 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300",
-  mood: "bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300",
-} as const;
-type Tone = keyof typeof TONE;
-
-/** A coloured rounded square with an icon in it. */
-function IconBadge({ icon: Icon, tone, className }: { icon: LucideIcon; tone: Tone; className?: string }) {
-  return (
-    <span className={cn("flex size-7 shrink-0 items-center justify-center rounded-lg", TONE[tone], className)}>
-      <Icon className="size-4" aria-hidden="true" />
-    </span>
-  );
-}
-
 /** Wake reasons shown first; the rest sit behind "More…". */
 const COMMON_WOKE = new Set<WokeReason>(["worry", "bathroom", "noise", "phone", "pain"]);
 
@@ -78,11 +60,14 @@ export function CheckinFlow({
   initialMode,
   medicines,
   usual,
+  card = null,
 }: {
   initialMode: "voice" | "type" | "quick";
   usual: UsualTimes;
   /** The patient's own sleep medicines, from registration (MED-01). */
   medicines: { name: string; kind: SleepAid; planText: string | null }[];
+  /** The habit card being tried, when last night is one of its 14 evenings (HAB-08). */
+  card?: CardId | null;
 }) {
   const [step, setStep] = useState<Step>(initialMode === "quick" ? "review" : initialMode);
   /** Answering by tapping options instead of talking or typing (CHK-10). */
@@ -116,6 +101,8 @@ export function CheckinFlow({
   // CHK-15: facts worth telling the provider (from the story, or added by the patient).
   const [notes, setNotes] = useState<{ text: string; fromStory: boolean }[]>([]);
   const [noteDraft, setNoteDraft] = useState("");
+  // HAB-08: the patient's tap on the habit card row (null = not answered).
+  const [cardChoice, setCardChoice] = useState<boolean | null>(null);
   const [result, setResult] = useState<Saved | null>(null);
   const [watchAnswered, setWatchAnswered] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -161,7 +148,8 @@ export function CheckinFlow({
       const a = new Set<DiaryFieldKey>();
       for (const k of FIELD_ORDER) {
         const f = r.fields[k];
-        if (f) {
+        // Sleep quality is never pre-filled: the patient rates it without the AI's guess, which could sway them.
+        if (f && k !== "quality") {
           v[k] = f.value;
           if (f.assumed) a.add(k);
         }
@@ -206,7 +194,8 @@ export function CheckinFlow({
 
   const corrected = useMemo(() => {
     if (!extraction) return 0;
-    return ASKED_FIELDS.filter((k) => extraction.fields[k] && extraction.fields[k]!.value !== values[k]).length;
+    // Quality isn't pre-filled, so it can't count as a correction.
+    return ASKED_FIELDS.filter((k) => k !== "quality" && extraction.fields[k] && extraction.fields[k]!.value !== values[k]).length;
   }, [extraction, values]);
 
   function setField(k: DiaryFieldKey, v: FieldValue) {
@@ -263,6 +252,18 @@ export function CheckinFlow({
 
   const medicinesTaken = [...meds, ...(showOther ? [otherMed.trim()] : [])].filter(Boolean);
 
+  // ---- Habit card (HAB-08): did it yesterday? Linked chips answer it too, and the two always agree ----
+  const habitCard = card ? cardById(card) : null;
+  const wakeTime = !unknown.has("finalWake") && typeof values.finalWake === "string" && values.finalWake ? values.finalWake : null;
+  const cardDone = habitCard
+    ? cardAnswer(habitCard, { habits, finalWake: wakeTime, usualWake: usual.finalWake, choice: cardChoice })
+    : null;
+  function answerCard(done: boolean | null) {
+    if (!habitCard) return;
+    setCardChoice(done);
+    setHabits((h) => habitsAfterAnswer(habitCard, h, done));
+  }
+
   // ---- Save ----
   function save() {
     const fields = DiaryEntrySchema.parse(entryValues) as DiaryEntry;
@@ -281,6 +282,7 @@ export function CheckinFlow({
         aiMode: extraction ? extraction.mode : "manual",
         aiFieldsCorrected: corrected,
         durationMs: Date.now() - startedAt.current,
+        card: habitCard && cardDone !== null ? { id: habitCard.id, done: cardDone } : null,
       });
       if (!r.ok) {
         toast.error(r.errors.join(" "));
@@ -544,6 +546,32 @@ export function CheckinFlow({
         <h1 className="mt-4 font-display text-[30px] leading-[1.1] sm:text-[36px] sm:mt-6">What else affected your sleep?</h1>
 
         <section className="mt-6 divide-y divide-border/70 rounded-3xl bg-card px-5 ring-1 ring-border/60">
+        {habitCard && (
+          <Extra
+            icon={CARD_LOOK[habitCard.id].icon}
+            tone={CARD_LOOK[habitCard.id].tone}
+            title={habitCard.title}
+            hint={habitCard.asks === "this morning" ? "This morning" : "Yesterday"}
+          >
+            <div className="flex flex-wrap gap-2">
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                className="contents"
+                value={cardDone === null ? "" : cardDone ? "done" : "not"}
+                onValueChange={(v) => answerCard(v === "done" ? true : v === "not" ? false : null)}
+              >
+                <ToggleGroupItem value="done" className={SMALL_CHIP}>
+                  Done
+                </ToggleGroupItem>
+                <ToggleGroupItem value="not" className={SMALL_CHIP}>
+                  Not this time
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </div>
+          </Extra>
+        )}
+
         {followUp && (
           <Extra icon={MoonStar} tone="night" title={followUp === "woke_reason" ? "What woke you?" : "What kept you awake?"}>
             <div className="flex flex-wrap gap-2">
@@ -757,6 +785,28 @@ export function CheckinFlow({
           )}
 
           <StreakCard streak={st} week={result.week} />
+          {result.card && habitCard && (
+            // HAB-08: a sticker for doing the habit (never for how the night went).
+            <Link
+              href="/patient/habits"
+              className="flex items-center gap-4 rounded-3xl bg-card p-5 text-card-foreground ring-1 ring-border/60 transition-colors hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
+            >
+              <CardBadge
+                card={habitCard.id}
+                className={cn("size-12 rounded-full [&>svg]:size-6", result.card.didIt && "animate-in zoom-in-50 duration-700")}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{result.card.didIt ? "Sticker added" : habitCard.title}</span>
+                <span className="block text-sm text-muted-foreground">
+                  {result.card.didIt && <span className="whitespace-nowrap">{habitCard.title} · </span>}
+                  <span className="whitespace-nowrap">
+                    day {result.card.day} of {TRIAL_DAYS} · {result.card.done} sticker{result.card.done === 1 ? "" : "s"}
+                  </span>
+                </span>
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" />
+            </Link>
+          )}
           <NightCard d={d} tags={tags} onEdit={() => setStep("review")} />
           <SleepWeek recent={result.recent} prevWeekTstMin={result.prevWeekTstMin} />
         </div>
@@ -1015,7 +1065,8 @@ function AiPanel({ extraction }: { extraction: ExtractionResult }) {
           </p>
           <p>
             <span className="font-semibold">Output:</span> the standard sleep diary answers (Consensus Sleep Diary),
-            plus the habits, sleep medicine and anything worth telling your provider that you mentioned.
+            plus the habits, sleep medicine and anything worth telling your provider that you mentioned. How you slept
+            is always your own pick.
           </p>
           <p>
             <span className="font-semibold">Limits:</span> it can misread things. Answers with a ✓ circle, or marked

@@ -2,6 +2,7 @@
 // Pure: no database, no AI. Every number on the page comes from here.
 
 import { linkedToBadNights, type HabitLink } from "./habits";
+import { cardLines, type CardLine, type HabitTrial } from "./habit-trials";
 import { medicationUse, type Medication, type MedicationUse } from "./medications";
 import {
   comparePeriods,
@@ -32,6 +33,8 @@ export interface SnapshotInput {
   discuss: string | null;
   watchConnected: boolean;
   medications: Medication[];
+  /** Habit cards the patient tried (HAB-08). */
+  trials?: HabitTrial[];
 }
 
 export interface ChangeSummary {
@@ -61,6 +64,8 @@ export interface Snapshot {
   /** Medians per 7-day week, oldest first (8 weeks). */
   weeks: PeriodStats[];
   links: HabitLink[];
+  /** Habit cards tried during the period, oldest first (HAB-08). */
+  cards: CardLine[];
   watch: WatchComparison;
   quotes: { date: string; text: string }[];
   /** Up to 3 recent "anything else different?" notes, newest first (HAB-09). */
@@ -153,6 +158,8 @@ export function buildSnapshot(p: SnapshotInput, nights: Night[], today: string):
       periodStats(list, addDays(from, i * 7), addDays(from, i * 7 + 6)),
     ),
     links: linkedToBadNights(list),
+    // All nights, not only the period: a card's comparison looks at the 2 weeks before it started.
+    cards: cardLines(p.trials ?? [], nights, today, from),
     watch: watchComparison(list),
     quotes: list
       .filter((n) => n.quote)

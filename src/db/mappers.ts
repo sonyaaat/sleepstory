@@ -1,6 +1,7 @@
 // Converts database rows to the core types and back. JSON columns are strings (SQLite).
 
-import type { Night as NightRow, Patient as PatientRow, Prisma } from "@prisma/client";
+import type { HabitTrial as HabitTrialRow, Night as NightRow, Patient as PatientRow, Prisma } from "@prisma/client";
+import { HabitTrialSchema, type HabitTrial } from "@/core/habit-trials";
 import { NightSchema, type Night } from "@/core/schema";
 import type { IsiAnswers, Screening } from "@/core/questionnaires";
 import type { Medication } from "@/core/medications";
@@ -25,6 +26,34 @@ export function nightToRow(n: Night): Omit<Prisma.NightUncheckedCreateInput, "pa
     wokeReasons: JSON.stringify(n.wokeReasons),
     providerNotes: JSON.stringify(n.providerNotes),
     medicines: JSON.stringify(n.medicines),
+  };
+}
+
+export function trialFromRow(row: HabitTrialRow): HabitTrial {
+  return HabitTrialSchema.parse({
+    id: row.id,
+    card: row.card,
+    startDate: row.startDate,
+    plan: row.plan,
+    source: row.source,
+    checks: JSON.parse(row.checks),
+    outcome: row.outcome,
+    endedOn: row.endedOn,
+    hard: row.hard,
+  });
+}
+
+/** For creating a row; the database makes the id. */
+export function trialToRow(t: HabitTrial): Omit<Prisma.HabitTrialUncheckedCreateInput, "patientId" | "id"> {
+  return {
+    card: t.card,
+    startDate: t.startDate,
+    plan: t.plan,
+    source: t.source,
+    checks: JSON.stringify(t.checks),
+    outcome: t.outcome,
+    endedOn: t.endedOn,
+    hard: t.hard,
   };
 }
 

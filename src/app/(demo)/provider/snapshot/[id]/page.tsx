@@ -12,7 +12,7 @@ export default async function SnapshotPage({ params }: { params: Promise<{ id: s
   const session = await requireSession();
   const data = await patientWithNights(session.id, id);
   if (!data || !data.patient.sharedAt) notFound();
-  const s = buildSnapshot(data.patient, data.nights, session.today);
+  const s = buildSnapshot({ ...data.patient, trials: data.trials }, data.nights, session.today);
 
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6 print:max-w-none print:gap-2 print:p-0 print:text-[11px]">

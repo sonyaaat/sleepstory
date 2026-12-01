@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import { todayISO } from "@/core/time";
 import { prisma } from "./client";
 import { extraPatients, mayaPatient, type DemoPatient } from "./demo-data";
-import { nightToRow, patientToRow } from "./mappers";
+import { nightToRow, patientToRow, trialToRow } from "./mappers";
 
 export const SESSION_COOKIE = "sleepstory_session";
 export type SessionKind = "maya" | "self";
@@ -18,6 +18,7 @@ async function insertPatients(sessionId: string, patients: DemoPatient[]) {
         ...patientToRow(p),
         sessionId,
         nights: { create: p.nights.map((n) => ({ ...nightToRow(n), source: "seed" })) },
+        trials: { create: p.trials.map(trialToRow) },
       },
     });
   }

@@ -39,6 +39,23 @@ model Patient {
   watchConnected Boolean   @default(false)
   medications    String    @default("[]") // JSON: Medication[], the patient's sleep medicine list (MED-01)
   nights         Night[]
+  trials         HabitTrial[]
+}
+
+/// A habit card the patient tries for 14 evenings, one card at a time (HAB-08).
+model HabitTrial {
+  id        String   @id @default(cuid())
+  patientId String
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  card      String // CardId, e.g. "caffeine-cutoff" (src/core/habit-cards.ts)
+  startDate String // first evening, YYYY-MM-DD
+  plan      String? // "After ___, I'll ___", in the patient's words
+  source    String   @default("self") // "self" | "diary" (suggested from the patient's own diary)
+  checks    String   @default("{}") // JSON: { [evening date]: true | false }, from the morning check-ins
+  outcome   String? // "kept" | "not_kept" | "stopped"; null while the card is open
+  endedOn   String? // YYYY-MM-DD
+  hard      Int? // 1 easy, 2 okay, 3 hard
+  createdAt DateTime @default(now())
 }
 
 model Night {

@@ -43,12 +43,12 @@ export async function requireSession() {
 
 export async function mainPatient(sessionId: string) {
   const p = patientsOf(sessionId).find((x) => x.isMain);
-  return p ? { patient: toView(p), nights: p.nights } : null;
+  return p ? { patient: toView(p), nights: p.nights, trials: p.trials ?? [] } : null;
 }
 
 export async function patientWithNights(sessionId: string, patientId: string) {
   const p = patientsOf(sessionId).find((x) => x.id === patientId);
-  return p ? { patient: toView(p), nights: p.nights } : null;
+  return p ? { patient: toView(p), nights: p.nights, trials: p.trials ?? [] } : null;
 }
 
 export async function patientList(sessionId: string) {

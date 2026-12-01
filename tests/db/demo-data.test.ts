@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { extraPatients, mayaNights, mayaPatient } from "@/db/demo-data";
 import { comparePeriods, completeness, watchComparison } from "@/core/metrics";
 import { linkedToBadNights } from "@/core/habits";
+import { diarySuggestions, openTrial, trialDay, trialResult, trialStatus } from "@/core/habit-trials";
 import { isiBand, isiScore, redFlags } from "@/core/questionnaires";
 import { addDays } from "@/core/time";
 
@@ -48,6 +49,17 @@ describe("Maya's demo data", () => {
     expect(isiBand(isiScore(maya.isiBaseline!))).toBe("moderate");
     expect(isiBand(isiScore(maya.isiPrevisit!))).toBe("subthreshold");
     expect(redFlags(maya.screening!).map((f) => f.key)).toEqual(["mood"]);
+  });
+  it("has a kept habit card linked to better sleep, and one in progress", () => {
+    const [kept, open] = maya.trials;
+    expect(kept).toMatchObject({ card: "caffeine-cutoff", outcome: "kept", source: "diary" });
+    expect(trialResult(kept, nights, today).verdict).toBe("better");
+    expect(openTrial(maya.trials)).toBe(open);
+    expect(open.card).toBe("block-blue-light");
+    expect(trialDay(open, today)).toBe(5);
+    expect(trialStatus(open, today, false)).toBe("active");
+    // Her diary still suggests cards she hasn't tried.
+    expect(diarySuggestions(nights, maya.trials, today).length).toBeGreaterThan(0);
   });
   it("has verbatim quotes that appear in the notes", () => {
     const withQuotes = nights.filter((n) => n.quote);

@@ -6,6 +6,8 @@
 import { AlertTriangle, ArrowDown, ArrowUp, CheckCircle2, MessageCircle, Minus, Moon, Pill, Watch } from "lucide-react";
 import { cn } from "cn";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { TRIAL_DAYS } from "@/core/habit-cards";
+import { resultPhrase, type CardLine } from "@/core/habit-trials";
 import type { PeriodStats } from "@/core/metrics";
 import { ISI_BAND_LABELS, type IsiBand } from "@/core/questionnaires";
 import type { Snapshot } from "@/core/snapshot";
@@ -492,12 +494,52 @@ function PatientWords({ s }: { s: Snapshot }) {
 
 // ---- 6. Context: what bad nights follow, and how far to trust the watch ----
 
+/** Where a habit card stands, in a few words. */
+function cardStatus(c: CardLine): string {
+  const r = c.result;
+  switch (c.status) {
+    case "active":
+      return `day ${r.day} of ${TRIAL_DAYS}, done on ${r.done}`;
+    case "review":
+      return `done on ${r.done} of ${TRIAL_DAYS} days`;
+    case "kept":
+      return `done on ${r.done} of ${TRIAL_DAYS} days · kept`;
+    case "not_kept":
+      return `done on ${r.done} of ${TRIAL_DAYS} days · not kept`;
+    case "stopped":
+      return `stopped after ${r.day} day${r.day === 1 ? "" : "s"}`;
+  }
+}
+
+/** Sleep on the nights the card was done, against the 2 weeks before it (linked, not proof). */
+function cardResult(c: CardLine): string {
+  const text = resultPhrase(c.result) + (c.result.verdict === "early" ? "" : " vs the 2 weeks before");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function HabitCardLines({ cards }: { cards: CardLine[] }) {
+  return (
+    <ul className="space-y-1.5 print:space-y-1">
+      {cards.map((c) => (
+        <li key={c.startDate} className="text-sm leading-tight">
+          <span className="font-semibold">{c.title}</span>{" "}
+          <span className="text-muted-foreground tabular-nums">
+            {formatDate(c.startDate)} – {formatDate(c.endDate)} · {cardStatus(c)}
+          </span>
+          <span className="block text-[11px] text-muted-foreground">{cardResult(c)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function WorseNights({ s }: { s: Snapshot }) {
   const links = [...s.links].sort((a, b) => b.seDrop - a.seDrop);
-  if (links.length === 0 && !s.wakeReason) return null;
+  const linked = links.length > 0 || Boolean(s.wakeReason);
+  if (!linked && s.cards.length === 0) return null;
   const max = Math.max(10, ...links.map((l) => l.seDrop));
   return (
-    <Section title="Worse nights tend to follow">
+    <Section title={linked ? "Worse nights tend to follow" : "Habit cards tried"}>
       {links.length > 0 && (
         <>
           <p className="text-xs text-muted-foreground">Sleep efficiency on nights after it vs other nights</p>
@@ -526,6 +568,12 @@ function WorseNights({ s }: { s: Snapshot }) {
             ({s.wakeReason.count} of {s.wakeReason.nights} nights)
           </span>
         </p>
+      )}
+      {s.cards.length > 0 && (
+        <div className={cn(linked && "mt-3 border-t pt-3 print:mt-1.5 print:pt-1.5")}>
+          {linked && <p className="mb-1.5 text-xs text-muted-foreground">Habit cards tried ({TRIAL_DAYS} days each)</p>}
+          <HabitCardLines cards={s.cards} />
+        </div>
       )}
     </Section>
   );

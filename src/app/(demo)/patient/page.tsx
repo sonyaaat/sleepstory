@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { CalendarDays, ClipboardList, FlaskConical, Keyboard, ListChecks, Lock, Mic, Pencil, Send } from "lucide-react";
+import { CalendarDays, ClipboardList, FileText, FlaskConical, Keyboard, ListChecks, Lock, Mic, Pencil, Send } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Logo, MoonMark, PatientShell, SoftCard, WeekDots } from "@/components/brand";
 import { HomeWidget } from "@/components/checkin/home-widget";
+import { HabitTile } from "@/components/habits/habit-tile";
+import { TextSizeToggle } from "@/components/text-size-toggle";
 import { dayStreak, weekMornings } from "@/core/checkin";
+import { openTrial, trialStatus } from "@/core/habit-trials";
 import { addDays, daysBetween, formatDateLong } from "@/core/time";
 import { mainPatient, requireSession } from "@/db/queries";
 
@@ -20,6 +23,7 @@ export default async function PatientHome() {
   const week = weekMornings(nights.map((n) => n.date), session.today);
   const daysToVisit = daysBetween(session.today, patient.visitDate);
   const streak = dayStreak(nights.map((n) => n.date), session.today);
+  const trial = openTrial(main.trials);
 
   return (
     <PatientShell>
@@ -98,21 +102,35 @@ export default async function PatientHome() {
                 </strong>
                 , {formatDateLong(patient.visitDate)}.
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Send className="size-3.5" />
-                {patient.sharedAt
-                  ? "You approved sharing your Sleep Snapshot."
-                  : "Not shared yet. You approve every share."}
+              <p className="mt-1 flex items-start gap-1.5 text-sm text-muted-foreground">
+                <Send className="mt-[3px] size-3.5 shrink-0" />
+                <span>
+                  {patient.sharedAt
+                    ? "You approved sharing your Sleep Snapshot."
+                    : "Not shared yet. You approve every share."}{" "}
+                  <Link href="/patient/snapshot" className="font-semibold text-primary underline underline-offset-4">
+                    {patient.sharedAt ? "See it" : "Review"}
+                  </Link>
+                </span>
               </p>
             </div>
           </SoftCard>
         )}
+        <HabitTile trial={trial} status={trial ? trialStatus(trial, session.today, logged) : null} today={session.today} />
         <HomeWidget streakDays={streak.days} logged={logged} />
-        <Button asChild variant="link" className="w-full text-muted-foreground">
-          <Link href="/patient/privacy">
-            <Lock /> Privacy &amp; your data
-          </Link>
-        </Button>
+        <div className="flex flex-wrap justify-center">
+          <Button asChild variant="link" className="text-muted-foreground">
+            <Link href="/patient/snapshot">
+              <FileText /> Your Sleep Snapshot
+            </Link>
+          </Button>
+          <Button asChild variant="link" className="text-muted-foreground">
+            <Link href="/patient/privacy">
+              <Lock /> Privacy &amp; your data
+            </Link>
+          </Button>
+          <TextSizeToggle />
+        </div>
       </div>
     </PatientShell>
   );

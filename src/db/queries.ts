@@ -1,7 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { prisma } from "./client";
-import { nightFromRow, patientFromRow } from "./mappers";
+import { nightFromRow, patientFromRow, trialFromRow } from "./mappers";
 import { currentSession } from "./session";
 
 /** The tester's session, or a redirect to the start screen. */
@@ -12,15 +12,15 @@ export async function requireSession() {
 }
 
 export async function mainPatient(sessionId: string) {
-  const row = await prisma.patient.findFirst({ where: { sessionId, isMain: true }, include: { nights: true } });
+  const row = await prisma.patient.findFirst({ where: { sessionId, isMain: true }, include: { nights: true, trials: true } });
   if (!row) return null;
-  return { patient: patientFromRow(row), nights: row.nights.map(nightFromRow), rows: row.nights };
+  return { patient: patientFromRow(row), nights: row.nights.map(nightFromRow), rows: row.nights, trials: row.trials.map(trialFromRow) };
 }
 
 export async function patientWithNights(sessionId: string, patientId: string) {
-  const row = await prisma.patient.findFirst({ where: { id: patientId, sessionId }, include: { nights: true } });
+  const row = await prisma.patient.findFirst({ where: { id: patientId, sessionId }, include: { nights: true, trials: true } });
   if (!row) return null;
-  return { patient: patientFromRow(row), nights: row.nights.map(nightFromRow) };
+  return { patient: patientFromRow(row), nights: row.nights.map(nightFromRow), trials: row.trials.map(trialFromRow) };
 }
 
 export async function patientList(sessionId: string) {
