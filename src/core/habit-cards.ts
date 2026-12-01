@@ -1,7 +1,7 @@
 // The sleep habit cards (HAB-08): the team's paper deck (the non-tech solution), inside the app.
 // The patient tries one card at a time for 14 evenings; the morning check-in records whether it was done,
 // and code compares sleep on those nights with the 2 weeks before (habit-trials.ts).
-// The wording follows the paper cards. Each card names where its "why" comes from.
+// The wording follows the paper cards. The research behind each card is listed in the team notebook (PO2, 2.4).
 
 import type { HabitKey } from "./schema";
 
@@ -46,8 +46,6 @@ export interface HabitCard {
   asks: "yesterday" | "this morning";
   /** Diary habits that, when linked to worse nights, make this card a suggestion. */
   suggestFor: HabitKey[];
-  /** Where the "why" comes from; null = a tip from the team's deck without a study behind it. */
-  source: string | null;
 }
 
 export const HABIT_CARDS: HabitCard[] = [
@@ -61,7 +59,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: { kind: "avoid", habit: "caffeine_late" },
     asks: "yesterday",
     suggestFor: ["caffeine_late"],
-    source: "Drake et al., 2013, Journal of Clinical Sleep Medicine",
   },
   {
     id: "sunlight-start",
@@ -73,7 +70,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: null,
     asks: "yesterday",
     suggestFor: [],
-    source: "Blume et al., 2019, Somnologie",
   },
   {
     id: "work-wind-down",
@@ -85,7 +81,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: { kind: "avoid", habit: "late_study" },
     asks: "yesterday",
     suggestFor: ["late_study"],
-    source: "Harvey, 2002, Behaviour Research and Therapy",
   },
   {
     id: "prep-tonight",
@@ -97,7 +92,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: null,
     asks: "yesterday",
     suggestFor: [],
-    source: null,
   },
   {
     id: "block-blue-light",
@@ -109,7 +103,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: { kind: "avoid", habit: "screens_bed" },
     asks: "yesterday",
     suggestFor: ["screens_bed"],
-    source: "Chang et al., 2015, PNAS",
   },
   {
     id: "exercise-regularly",
@@ -121,7 +114,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: { kind: "do", habit: "exercise" },
     asks: "yesterday",
     suggestFor: [],
-    source: "Kredlow et al., 2015, Journal of Behavioral Medicine",
   },
   {
     id: "mindful-planning",
@@ -133,7 +125,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: null,
     asks: "yesterday",
     suggestFor: ["stress"],
-    source: "Scullin et al., 2018, Journal of Experimental Psychology: General",
   },
   {
     id: "eat-early",
@@ -145,7 +136,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: null,
     asks: "yesterday",
     suggestFor: [],
-    source: "St-Onge et al., 2016, Advances in Nutrition",
   },
   {
     id: "consistent-wake-up",
@@ -157,7 +147,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: { kind: "wake" },
     asks: "this morning",
     suggestFor: [],
-    source: "Edinger et al., 2021, Journal of Clinical Sleep Medicine",
   },
   {
     id: "find-your-noise",
@@ -169,7 +158,6 @@ export const HABIT_CARDS: HabitCard[] = [
     link: null,
     asks: "yesterday",
     suggestFor: [],
-    source: "Riedy et al., 2021, Sleep Medicine Reviews",
   },
 ];
 

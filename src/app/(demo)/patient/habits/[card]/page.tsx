@@ -1,5 +1,5 @@
-// One habit card (HAB-08), front and back like the paper deck: what to do, why it may help, tips and the
-// source. Starting it asks for a plan in the "After ___, I'll ___" form. A QR code on a paper card can open
+// One habit card (HAB-08), front and back like the paper deck: what to do, why it may help, and tips.
+// Starting it asks for a plan in the "After ___, I'll ___" form. A QR code on a paper card can open
 // this page directly.
 
 import Link from "next/link";
@@ -47,9 +47,6 @@ export default async function HabitCardPage({
             <li key={t}>{t}</li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-muted-foreground">
-          {card.source ? `Source: ${card.source}` : "A tip from our habit card deck."}
-        </p>
       </SoftCard>
 
       {open ? (
