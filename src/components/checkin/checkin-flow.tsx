@@ -798,7 +798,12 @@ export function CheckinFlow({
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">{result.card.didIt ? "Sticker added" : habitCard.title}</span>
                 <span className="block text-sm text-muted-foreground">
-                  {result.card.didIt && <span className="whitespace-nowrap">{habitCard.title} · </span>}
+                  {/* The space between the two parts is outside both, so the line can wrap there on narrow phones. */}
+                  {result.card.didIt && (
+                    <>
+                      <span className="whitespace-nowrap">{habitCard.title} ·</span>{" "}
+                    </>
+                  )}
                   <span className="whitespace-nowrap">
                     day {result.card.day} of {TRIAL_DAYS} · {result.card.done} sticker{result.card.done === 1 ? "" : "s"}
                   </span>
