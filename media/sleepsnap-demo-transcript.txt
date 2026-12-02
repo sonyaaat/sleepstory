@@ -1,50 +1,50 @@
 SleepSnap demo video: transcript
-Narrated by an AI voice (Piper, open-source text-to-speech). Team SSLAAM: Melvin Mokhtari, Sofiia Tkach, Anam Iftikhar, Abony Gomes, Sakethiya Kopalakrishnan, Lara DeCunha.
+Narrated by an AI voice (Kokoro, open-source text-to-speech, voice "Heart"). Team SSLAAM: Melvin Mokhtari, Sofiia Tkach, Anam Iftikhar, Abony Gomes, Sakethiya Kopalakrishnan, Lara DeCunha.
 
 [0:00] Meet SleepSnap
 Hi! This is SleepSnap. It helps people with insomnia keep track of their sleep in about a minute each morning. Then it turns everything into a one-page summary for their care provider. Let's follow Maya, a university student, through her morning.
 
-[0:17] Sign up once
+[0:16] Sign up once
 First, Maya signs up. It only takes a few minutes. She tells the app when her next appointment is, when she usually sleeps, and which sleep medicines she takes.
 
-[0:31] Every morning starts here
+[0:30] Every morning starts here
 This is Maya's home screen. Each morning, she taps the big button and talks about her night. She can also type it, or just tap her answers. Her streak and her current habit are right here too.
 
-[0:45] Tell the night in your own words
+[0:43] Tell the night in your own words
 Today, she types it, just the way she'd tell a friend. She mentions when she went to bed, how long it took to fall asleep, an energy drink, some melatonin, and a bad headache. The AI turns all of that into a proper sleep diary.
 
-[1:04] Check what the AI heard
+[1:01] Check what the AI heard
 Next, Maya checks what the AI picked up. If something looks right, she taps the check mark. If not, she taps it and fixes it. And she always chooses how she slept herself.
 
-[1:19] Habits, medicine and notes
+[1:15] Habits, medicine and notes
 Then there are a few quick questions. Did she do her habit yesterday? Which medicine did she take? And is there anything her provider should know, like that headache? Most of it is already filled in from her story, so it only takes a few seconds.
 
-[1:38] Saved, with a sticker
+[1:35] Saved, with a sticker
 And that's it. She's done for the day! She gets a sticker for doing her habit, her streak keeps going, and she can see how her night and her week went.
 
-[1:50] Habit cards
+[1:47] Habit cards
 Now let's look at habit cards. Maya picks one small change and tries it for two weeks. Every day she does it, she gets a sticker, right next to how well she slept.
 
-[2:02] Did it help?
+[1:58] Did it help?
 After a few nights, SleepSnap shows whether the change seems to help. Her last card was no caffeine after two in the afternoon. On those nights, she fell asleep about eighteen minutes faster.
 
-[2:16] Ideas from her own diary
+[2:12] Ideas from her own diary
 SleepSnap also suggests cards based on her own diary. Mindful Planning looks like a good fit, so she opens it. Each card explains what to do and why it might help.
 
-[2:31] Your Sleep Snapshot
+[2:29] Your Sleep Snapshot
 Before her appointment, Maya can see her Sleep Snapshot. This is exactly what her provider will see. She can download it, and she decides when to share it.
 
-[2:46] The provider's view
+[2:44] The provider's view
 Here's what her provider sees. It's just one page. It shows how her sleep is changing, what needs attention, her medicines, her own words, and the habits she tried. It only takes a couple of minutes to read before the visit.
 
-[3:08] Tap answers
+[3:06] Tap answers
 On a busy morning, she can log her night with just a few taps. No typing needed.
 
-[3:16] Larger text
+[3:15] Larger text
 And if she wants bigger text, it's one tap away. Everything gets a little larger and easier to read.
 
-[3:28] Privacy in plain language
+[3:26] Privacy in plain language
 Her privacy is explained in plain language too. She can see what's stored, who sees it, and how the AI uses her story.
 
-[3:37] Try it yourself
+[3:36] Try it yourself
 That's SleepSnap. You can try it yourself on any phone or computer. Just open the link on the screen. Thanks for watching!
