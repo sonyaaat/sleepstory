@@ -15,10 +15,10 @@ import { addDays, formatClock, parseClock } from "@/core/time";
 import { prisma } from "@/db/client";
 import { nightToRow } from "@/db/mappers";
 import { mainPatient, requireSession } from "@/db/queries";
-import type { UsualDay } from "@/db/demo-data";
-import { createSession, logEvent, resetSession } from "@/db/session";
+import { PROVIDER_NAME, type UsualDay } from "@/db/demo-data";
+import { createSession, endSession, logEvent, resetSession } from "@/db/session";
 
-// ---- Start screen and tester bar (DEMO-01, DEMO-04 to DEMO-06) ----
+// ---- Start screen and tester bar (DEMO-01, DEMO-02, DEMO-04 to DEMO-06) ----
 
 /** A new visitor gets their own copy of Maya's data and lands on her morning. */
 export async function startAsMaya() {
@@ -26,7 +26,21 @@ export async function startAsMaya() {
   redirect("/patient", RedirectType.replace);
 }
 
-// ---- Onboarding (ONB-01 to ONB-05): Maya's answers are pre-filled; edits really change her data ----
+/** A new visitor starts with an empty diary and signs up with their own answers (DEMO-02). */
+export async function startAsMyself() {
+  await createSession("self");
+  redirect("/patient/onboarding", RedirectType.replace);
+}
+
+/** Tester bar: back to the start screen, to choose between Maya and yourself again. */
+export async function leaveDemo() {
+  await endSession();
+  redirect("/");
+}
+
+// ---- Onboarding (ONB-01 to ONB-05) ----
+// Maya's answers are pre-filled, and edits really change her data. A tester who started as themselves
+// has no patient yet: finishing onboarding creates it.
 
 export async function saveOnboarding(input: OnboardingInput): Promise<{ ok: true } | { ok: false; error: string }> {
   const s = await requireSession();
@@ -34,11 +48,12 @@ export async function saveOnboarding(input: OnboardingInput): Promise<{ ok: true
   if (!parsed.success) return { ok: false, error: "Some answers are missing." };
   const d = parsed.data;
   const main = await mainPatient(s.id);
-  if (!main) return { ok: false, error: "No patient in this demo session." };
+  const profile = s.kind === "self" ? d.profile : undefined; // Maya stays Maya
+  if (!main && !profile) return { ok: false, error: "No patient in this demo session." };
 
   const offset = (t: string, min: number) => formatClock(parseClock(t) + min);
   const usualDay: UsualDay = {
-    ...(main.patient.usualDay ?? { sleepAids: "" }),
+    ...(main?.patient.usualDay ?? { sleepAids: "" }),
     inBed: d.usual.inBed,
     lightsOut: offset(d.usual.inBed, 15),
     finalWake: offset(d.usual.outOfBed, -15),
@@ -49,19 +64,19 @@ export async function saveOnboarding(input: OnboardingInput): Promise<{ ok: true
     otherHabits: d.usual.other,
     reminderTime: d.reminderTime,
   };
-  await prisma.patient.update({
-    where: { id: main.patient.id },
-    data: {
-      consentAt: new Date(),
-      visitDate: d.visitDate,
-      watchConnected: d.watchConnected,
-      usualDay: JSON.stringify(usualDay),
-      medications: JSON.stringify(d.medications),
-      isiBaseline: JSON.stringify(d.isi),
-      screening: JSON.stringify(d.screening),
-    },
-  });
-  await logEvent(s.id, "onboarding_done", { durationMs: d.durationMs, screensChanged: d.changed });
+  const answers = {
+    ...profile,
+    consentAt: new Date(),
+    visitDate: d.visitDate,
+    watchConnected: d.watchConnected,
+    usualDay: JSON.stringify(usualDay),
+    medications: JSON.stringify(d.medications),
+    isiBaseline: JSON.stringify(d.isi),
+    screening: JSON.stringify(d.screening),
+  };
+  if (main) await prisma.patient.update({ where: { id: main.patient.id }, data: answers });
+  else if (profile) await prisma.patient.create({ data: { ...answers, ...profile, sessionId: s.id, isMain: true, providerName: PROVIDER_NAME } });
+  await logEvent(s.id, "onboarding_done", { durationMs: d.durationMs, screensChanged: d.changed, newPatient: !main });
   revalidatePath("/", "layout");
   return { ok: true };
 }

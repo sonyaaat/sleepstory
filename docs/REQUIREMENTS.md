@@ -37,8 +37,8 @@ People will try the prototype themselves, so these exist to make that work. They
 
 | ID | Requirement | Priority | Status | Why |
 |---|---|---|---|---|
-| DEMO-01 | Opening the app starts as **Maya** (8 weeks of history) on her morning; **Go through sign-up** on patient home | P0 | Done | Rubric: visitors try core features end to end |
-| DEMO-02 | Start screen option **Start as myself** (goes through onboarding) | P1 | Planned | Team |
+| DEMO-01 | The start screen offers **Start as Maya** (8 weeks of history), which opens on her morning; **Go through sign-up** on patient home | P0 | Done | Rubric: visitors try core features end to end |
+| DEMO-02 | Start screen option **Start as myself**: an empty diary and onboarding with nothing filled in. The tester enters a nickname and age and answers every question (Next stays off until a screen is answered); finishing creates their own patient, shown to the provider like the others. Their diary follows the real date. **Start screen** in the tester bar goes back to the choice. | P1 | Done | Team, Sofiia |
 | DEMO-03 | Each tester gets their own copy of the demo data (session cookie), so testers never see each other's entries | P0 | Done | Team |
 | DEMO-04 | Tester bar on every screen: **Patient ↔ Provider** switch | P0 | Done | Team |
 | DEMO-05 | ~~Tester bar: **Next morning →** moves the demo date forward one day~~ Removed: not needed for the real demo; **Reset** restores Maya's morning for the next visitor. | P0 | Removed | Team (Sofiia) |

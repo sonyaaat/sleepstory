@@ -11,6 +11,9 @@ export function seedPatients(today: string): (DemoPatient & { id: string })[] {
   return [mayaPatient(today), ...extraPatients(today)].map((p) => ({ ...p, id: demoPatientId(p) }));
 }
 
+/** The patient of a tester who starts as themselves (DEMO-02): a fixed id, so its Snapshot page exists too. */
+export const SELF_PATIENT_ID = "me";
+
 export function demoPatientIds(): string[] {
-  return seedPatients("2026-01-01").map((p) => p.id);
+  return [...seedPatients("2026-01-01").map((p) => p.id), SELF_PATIENT_ID];
 }

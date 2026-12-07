@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { CalendarDays, ClipboardList, FileText, FlaskConical, Keyboard, ListChecks, Lock, Mic, Pencil, Send } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,9 @@ import { mainPatient, requireSession } from "@/db/queries";
 export default async function PatientHome() {
   const session = await requireSession();
   const main = await mainPatient(session.id);
+  const self = session.kind === "self";
   if (!main) {
+    if (self) redirect("/patient/onboarding"); // started as themselves and hasn't signed up yet (DEMO-02)
     return <p className="p-8 text-center text-muted-foreground">Onboarding comes in the next prototype.</p>;
   }
   const { patient, nights } = main;
@@ -30,7 +33,7 @@ export default async function PatientHome() {
       <div className="flex items-center justify-between gap-3">
         <Logo />
         <Badge variant="outline" className="font-normal text-muted-foreground">
-          <FlaskConical /> Demo · 8 weeks pre-filled
+          <FlaskConical /> {self ? "Demo · your own diary" : "Demo · 8 weeks pre-filled"}
         </Badge>
       </div>
 
@@ -65,7 +68,7 @@ export default async function PatientHome() {
             </Button>
             <Button asChild variant="outline" size="lg" className="col-span-2 h-14 rounded-2xl text-base">
               <Link href="/patient/onboarding">
-                <ClipboardList /> Sign-up tour
+                <ClipboardList /> {self ? "Your sign-up answers" : "Sign-up tour"}
               </Link>
             </Button>
           </div>

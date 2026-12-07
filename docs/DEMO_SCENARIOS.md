@@ -4,11 +4,14 @@ How testers use the prototype, and the scenarios for the team meeting, the peer 
 
 ## How a tester uses the prototype
 
-1. Open the app. It goes straight to Maya's morning (patient home). **Go through sign-up**, under **Type it / Tap answers**, opens onboarding.
-2. Each tester gets their own copy of Maya's 8 weeks of made-up data. Other testers never see it.
+1. Open the app and choose on the start screen:
+   - **Start as Maya** goes to Maya's morning (patient home). **Sign-up tour**, under **Type it / Tap answers**, opens onboarding with her answers filled in.
+   - **Start as myself** opens onboarding with nothing filled in. The tester answers every screen themselves, then starts an empty diary.
+2. Each tester gets their own copy of the data. Other testers never see it.
 3. A **tester bar** sits at the top of every screen. It's a demo tool, not part of the product:
    - **Patient ↔ Provider**: switch sides to see your own entry appear on the Snapshot.
-   - **Reset**: restore Maya's original data.
+   - **Reset**: restore Maya's original data (or empty the diary of a tester who started as themselves).
+   - **Start screen**: back to the choice between Maya and yourself.
 4. The app quietly records a session log: how long the check-in took, how many AI fields the tester corrected, whether the AI or the fallback was used, and how long the Snapshot was open. The team uses it as evaluation evidence (DEMO-11).
 
 **About Maya:** 21, third-year student. Insomnia since first year, worse around midterms. Late caffeine and studying in bed. Sometimes takes melatonin; had a short course of a prescription sleep aid. Her watch tends to overestimate her sleep on bad nights. Her visit with her primary care provider is in a few days, and she has already approved sharing her Snapshot.

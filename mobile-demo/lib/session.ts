@@ -15,7 +15,7 @@ function newId() {
   }
 }
 
-/** Seed data for a session. "self" starts with no data of its own, like the real app. */
+/** Seed data for a session. "self" starts with no patient of its own: onboarding creates it (DEMO-02). */
 function seed(kind: SessionKind, today: string): StoredPatient[] {
   return seedPatients(today)
     .filter((p) => kind === "maya" || !p.isMain)
@@ -35,7 +35,14 @@ export async function createSession(kind: SessionKind) {
 /** The tester's session, or null if they haven't started one. */
 export async function currentSession() {
   const s = getState().session;
-  return s ? toSession(s) : null;
+  if (!s) return null;
+  // A tester who started as themselves keeps a real diary, so their "today" is the real date.
+  return toSession(s.kind === "self" ? { ...s, today: todayISO() } : s);
+}
+
+/** Back to the start screen (DEMO-02): the phone forgets this demo and its entries. */
+export async function endSession() {
+  setState({ v: STATE_VERSION, session: null, patients: [] });
 }
 
 /** Restores this tester's demo data to the start (DEMO-06). */
