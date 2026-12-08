@@ -47,7 +47,8 @@ try {
   } else {
     git(["symbolic-ref", "HEAD", "refs/heads/gh-pages"], work);
   }
-  for (const entry of readdirSync(work)) if (entry !== ".git") rmSync(path.join(work, entry), { recursive: true, force: true });
+  // Keep the blog, which blog/scripts/deploy.mjs publishes to gh-pages/blog/.
+  for (const entry of readdirSync(work)) if (entry !== ".git" && entry !== "blog") rmSync(path.join(work, entry), { recursive: true, force: true });
   cpSync(outDir, work, { recursive: true });
   git(["add", "-A"], work);
   if (!git(["status", "--porcelain"], work)) {
