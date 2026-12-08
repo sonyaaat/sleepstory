@@ -21,6 +21,7 @@ const eslintConfig = [
       "mobile-demo/.next/**",
       "mobile-demo/out/**",
       "mobile-demo/next-env.d.ts",
+      "blog/**",
     ],
   },
 ];
