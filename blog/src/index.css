@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Theme copied from the SleepSnap app (sleepstory/src/app/globals.css) so the post and the product look like one system. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Russo One", "Figtree", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-warn: var(--warn);
+  --color-warn-foreground: var(--warn-foreground);
+  --color-deep: var(--deep);
+  --color-surface-2: var(--surface-2);
+  --color-sev-1: var(--sev-1);
+  --color-sev-2: var(--sev-2);
+  --color-sev-3: var(--sev-3);
+  --color-sev-4: var(--sev-4);
+  --color-good: var(--good);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * SleepSnap theme (NFR-10): shadcn/ui components, our colours and fonts only.
+ * Palette taken from the team's reference prototype (docs/design/inspiration):
+ * night indigo + moon yellow for the patient side, lavender on white for the light theme.
+ */
+:root {
+  --radius: 1rem;
+  --background: #faf9fe;
+  --foreground: #22164f;
+  --card: #ffffff;
+  --card-foreground: #22164f;
+  --surface-2: #f3f1fa;
+  --popover: #ffffff;
+  --popover-foreground: #22164f;
+  --primary: #3b2b8c;
+  --primary-foreground: #ffffff;
+  --secondary: #eeebf7;
+  --secondary-foreground: #22164f;
+  --muted: #f3f1fa;
+  --muted-foreground: #5b5480;
+  --accent: #eeebf7;
+  --accent-foreground: #22164f;
+  --destructive: #b42318;
+  --border: #ddd8f0;
+  --input: #ddd8f0;
+  --ring: #5a4ab0;
+  --brand: #f4c95d;
+  --brand-foreground: #22164f;
+  --brand-soft: #fff6db;
+  --warn: #fcefe6;
+  --warn-foreground: #8a3412;
+  --deep: #eeebf7;
+  /* chart: validated with the dataviz palette check (light surface) */
+  --chart-1: #5546b8;
+  --chart-2: #b8860b;
+  --chart-3: #b9b1de;
+  --chart-4: #8a3412;
+  --chart-5: #ddd8f0;
+  /* severity ramp, light = better night, dark = worse (validated, ordinal) */
+  --sev-1: #aaa0dc;
+  --sev-2: #8274d2;
+  --sev-3: #5c4cbf;
+  --sev-4: #33247e;
+  --good: #1f7a3a;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #22164f;
+  --sidebar-primary: #3b2b8c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eeebf7;
+  --sidebar-accent-foreground: #22164f;
+  --sidebar-border: #ddd8f0;
+  --sidebar-ring: #5a4ab0;
+}
+
+.dark {
+  --background: #2b1c6f;
+  --foreground: #ffffff;
+  --card: #3b2b8c;
+  --card-foreground: #ffffff;
+  --surface-2: #33237c;
+  --popover: #33237c;
+  --popover-foreground: #ffffff;
+  --primary: #f4c95d;
+  --primary-foreground: #2b1c6f;
+  --secondary: #33237c;
+  --secondary-foreground: #ffffff;
+  --muted: #33237c;
+  --muted-foreground: #cfc8f2;
+  --accent: #3b2b8c;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8a7a;
+  --border: #5a4ab0;
+  --input: #5a4ab0;
+  --ring: #f4c95d;
+  --brand: #f4c95d;
+  --brand-foreground: #2b1c6f;
+  --brand-soft: rgb(244 201 93 / 0.14);
+  --warn: rgb(255 138 122 / 0.16);
+  --warn-foreground: #ffb4a8;
+  --deep: #1e1450;
+  /* chart: validated with the dataviz palette check (dark surface #3b2b8c) */
+  --chart-1: #8c7cf0;
+  --chart-2: #c2842a;
+  --chart-3: #8f84c9;
+  --chart-4: #ffb4a8;
+  --chart-5: #5a4ab0;
+  /* severity ramp on the dark card: more ink = worse (validated, ordinal) */
+  --sev-1: #8475e2;
+  --sev-2: #a69bef;
+  --sev-3: #c9c1f8;
+  --sev-4: #f0ecff;
+  --good: #86e0a6;
+  --sidebar: #2b1c6f;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f4c95d;
+  --sidebar-primary-foreground: #2b1c6f;
+  --sidebar-accent: #3b2b8c;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #5a4ab0;
+  --sidebar-ring: #f4c95d;
+}
+
+
+/* Blog-only tokens: "still to edit" red, used by <Todo>. */
+:root { --todo: #c4320a; --todo-soft: #fff1ec; --night: #2b1c6f; --night-2: #1e1450; }
+.dark { --todo: #ffb4a8; --todo-soft: rgb(255 138 122 / 0.14); }
+@theme inline {
+  --color-todo: var(--todo);
+  --color-todo-soft: var(--todo-soft);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply font-sans; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-background text-foreground antialiased; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+/* Long-form reading column */
+.prose-post { font-size: 1.0625rem; line-height: 1.75; }
+.prose-post p + p, .prose-post ul + p, .prose-post ol + p, .prose-post p + ul, .prose-post p + ol { margin-top: 1.1em; }
+.prose-post strong { font-weight: 700; color: var(--foreground); }
+.prose-post a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.dark .prose-post a { color: var(--brand); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Twinkling stars in the night hero */
+@keyframes twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+.star { animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .star, .floaty { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Print / PDF: everything visible, light theme, no chrome */
+@media print {
+  .no-print { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Short lists inside step cards */
+.prose-post > ul { list-style: disc; padding-left: 1.25em; }
+.prose-post > ul > li + li { margin-top: 0.35em; }
+.prose-post > ul > li::marker { color: var(--brand); }
