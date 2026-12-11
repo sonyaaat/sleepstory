@@ -21,9 +21,12 @@ const THREADS: { title: string; lines: Line[] }[] = [
     title: "Peer testing",
     lines: [
       { who: "peer", said: "Speaking is easier than typing in the morning.", good: true },
+      { who: "peer", said: "It's good that I can type instead when I'm in public or somewhere quiet.", good: true },
+      { who: "peer", said: "I like the practical tips and the reasons why each habit helps.", good: true },
       { who: "peer", said: "Where do I log melatonin?", reply: "A clearly labelled Medication section." },
       { who: "peer", said: "There's too much to read.", reply: "Much less text; three pages became two." },
-      { who: "peer", said: "A level like “Beginner” won’t fit everyone; what is hard is personal.", reply: "Levels removed from the cards." },
+      { who: "peer", said: "A level like “Beginner” won’t fit everyone; what is hard is personal.", reply: "Levels removed; patients rate difficulty and usefulness themselves." },
+      { who: "peer", said: "Some card titles don't match the advice on the card.", reply: "Clearer card titles." },
     ],
   },
   {
@@ -40,6 +43,7 @@ const THREADS: { title: string; lines: Line[] }[] = [
       { who: "demo", said: "Can the patient see the summary too?", reply: "“Your Sleep Snapshot”: exactly what the provider sees." },
       { who: "demo", said: "The text is small for older adults.", reply: "A Larger text switch." },
       { who: "demo", said: "The cards rely on colour alone.", reply: "A star on the card and its stickers." },
+      { who: "demo", said: "Some prefer the weekly checklist, others the calendar and stickers.", reply: "We kept the calendar, with rating scales on the front of the cards." },
       { who: "demo", said: "How do the cards help the doctor?", reply: "The patient brings the calendar, so the provider sees their habits." },
     ],
   },
@@ -141,6 +145,7 @@ const SOURCE_LABEL: Record<Source, string> = { peer: "Peer testing", demoday: "D
 
 // Every row is from our notes, the Demo Day survey export or the TA's comments; see the change log in our notebook.
 const ROWS: Row[] = [
+  { said: "Typing helps in public spaces or quiet environments", who: "Classmates", source: "peer", sol: "App", status: "Already in place", did: "Patients can type or speak their story; both options stay." },
   { said: "Where do I log melatonin?", who: "Classmates, 3 test rounds", source: "peer", sol: "App", status: "Changed", did: "A clearly labelled Medication section." },
   { said: "Too much text, too many steps", who: "Classmates, 3 test rounds", source: "peer", sol: "App", status: "Changed", did: <>Much less text in the check-in; three pages became two (<FigRef id="textcuts" />).</> },
   { said: "Didn't notice the note for the provider", who: "Classmates, 3 test rounds", source: "peer", sol: "App", status: "Changed", did: "The note moved to the end of the check-in, where the headache now shows up." },
@@ -156,12 +161,14 @@ const ROWS: Row[] = [
   { said: "Patients in a rush may confirm without checking", who: "Demo Day reviewer", source: "demoday", sol: "App", status: "Open", did: "Not solved yet: approximate answers need a ✓ each, but a rushed patient can still tap through." },
   { said: "Don't overwhelm providers with data; keep the summary short", who: "Ontario Health Team representative", source: "partner", sol: "App", status: "Changed", did: "A one-page Snapshot with red flags first; patients can see it too." },
   { said: "Once got an AI action plan from appointment audio that was scattered and couldn't be corrected", who: "Patient partner", source: "partner", sol: "App", status: "Changed", did: "The AI only sorts words into diary fields; the patient checks each one." },
-  { said: "A fixed level like “Beginner” may not fit each person’s needs", who: "Classmates", source: "peer", sol: "Cards", status: "Changed", did: "Levels removed: everyone's level is different." },
+  { said: "Practical tips and explanations of why each habit helps are useful", who: "Classmates", source: "peer", sol: "Cards", status: "Already in place", did: "Kept on every card." },
+  { said: "A fixed level like “Beginner” may not fit each person’s needs", who: "Classmates", source: "peer", sol: "Cards", status: "Changed", did: "Beginner, intermediate and pro levels removed. Difficulty and usefulness rating scales on the front let patients rate each habit from their own experience instead of having its difficulty set for them." },
+  { said: "Some card titles don't reflect the recommendations on the card", who: "Classmates", source: "peer", sol: "Cards", status: "Changed", did: "Titles modified to make them clearer." },
   { said: "One undated week of boxes is too limited", who: "Classmates", source: "peer", sol: "Cards", status: "Changed", did: "Three monthly calendars with matching coloured stickers." },
   { said: "Some people won't know how to use the cards; “white noise” is unclear", who: "Classmates", source: "peer", sol: "Cards", status: "Changed", did: "A user guide with a disclaimer; concrete examples like a fan instead of jargon." },
   { said: "Cards rely heavily on colour: an issue for colour-blind users", who: "Demo Day visitor; TA (contrast)", source: "demoday", sol: "Cards", status: "Changed", did: "A star on the card and on its stickers, so colour is not the only cue.", before: "nt-card-before", after: "nt-card-star" },
   { said: "Include a way to get more info", who: "Demo Day visitors", source: "demoday", sol: "Cards", status: "Changed", did: "A QR code on the user guide links to the research behind the cards.", before: "nt-guide", after: "nt-guide-qr" },
-  { said: "Bring back the weekly checklist; the calendar adds effort", who: "Demo Day visitors (3 comments); TA", source: "demoday", sol: "Cards", status: "Decided", did: "We kept the calendar: earlier testers found the weekly checklist confusing, and one calendar shows every habit. The TA had suggested offering both." },
+  { said: "Mixed views: some preferred the original weekly checklist, others the calendar and stickers", who: "Demo Day visitors (3 comments); TA", source: "demoday", sol: "Cards", status: "Decided", did: "We kept the calendar in our main prototype, with difficulty and usefulness rating scales on the front of the cards: earlier testers found the weekly checklist confusing, and one calendar shows every habit. The TA had suggested offering both." },
   { said: "How do the cards help the doctor? Who pays for them?", who: "Demo Day visitors and reviewers", source: "demoday", sol: "Cards", status: "Decided", did: "The calendar and the rated cards help the provider understand the patient's habits. For a pilot, providers would get the cards for free to hand out to their patients." },
 ];
 

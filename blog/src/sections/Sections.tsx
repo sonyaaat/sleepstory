@@ -409,7 +409,7 @@ export function Evaluation() {
             title: "Peer testing",
             body: (
               <p>
-                Testers liked <b>speaking instead of typing</b>. They stumbled on <b>too much text</b> and on <b>where to log melatonin</b>, and felt one fixed card level does not fit everyone.
+                Testers liked <b>speaking instead of typing</b>, with typing as an option in public or quiet places, and the cards' <b>practical tips and reasons</b> for each habit. They stumbled on <b>too much text</b> and on <b>where to log melatonin</b>, felt one fixed card level does not fit everyone, and found some card titles unclear.
               </p>
             ),
           },
@@ -422,7 +422,7 @@ export function Evaluation() {
             tone: "border-primary dark:border-brand",
             body: (
               <p>
-                Visitors valued that <b>patients check every AI answer</b>. They asked for the patient's own copy of the summary, bigger text and a second cue besides colour. The calendar shows the provider <b>which habits the patient tried</b>.
+                Visitors valued that <b>patients check every AI answer</b>. They asked for the patient's own copy of the summary, bigger text and a second cue besides colour. Views on the weekly checklist and the calendar were mixed; we kept the calendar, which shows the provider <b>which habits the patient tried</b>.
               </p>
             ),
           },
@@ -445,7 +445,7 @@ export function Evaluation() {
             title: "Habits page",
             body: <p>Our teaching assistant found “Was yesterday different from usual?” hard to answer first thing in the morning, so it went; patients now tap what happened.</p>,
           },
-          { title: "Cards: one calendar for all habits", body: <p>Instead of ticking boxes on each card, you now <b>mark every habit on one monthly calendar</b> with its own sticker colour and shape. We also <b>removed the levels</b>, since everyone's level is different.</p> },
+          { title: "Cards: one calendar for all habits", body: <p>Instead of ticking boxes on each card, you now <b>mark every habit on one monthly calendar</b> with its own sticker colour and shape. We also <b>replaced the levels</b> with difficulty and usefulness scales, since everyone's level is different.</p> },
           { title: "Cards: how to do it", body: <p>Testers found “habit stacking” unclear, so the back now gives <b>plain tips for fitting the habit into your day</b>, like “after eating lunch, make a cup of herbal tea”.</p> },
           { title: "Cards: more information", tone: "border-primary dark:border-brand", body: <p>Visitors asked for more information, so <b>a QR code</b> on the guide links to the research.</p> },
         ]}
