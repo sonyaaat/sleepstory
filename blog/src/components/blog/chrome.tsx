@@ -90,7 +90,7 @@ export function TopBar() {
 export function Toc() {
   const { active } = useActiveSection();
   return (
-    <nav aria-label="Sections" className="no-print fixed top-24 left-4 z-40 hidden w-52 2xl:block">
+    <nav aria-label="Sections" className="no-print fixed top-24 left-4 z-40 hidden w-52 min-[1680px]:block">
       <p className="mb-3 text-xs font-bold tracking-wider text-muted-foreground uppercase">In this post</p>
       <ol className="space-y-1 text-sm">
         {SECTIONS.map((s) => (
