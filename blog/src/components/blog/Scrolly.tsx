@@ -19,7 +19,7 @@ type Step = { title?: ReactNode; body: ReactNode; tone?: string };
 /** Smallest scale for a figure on a short screen (about 75% zoom); below this, text would get too small. */
 const MIN_SCALE = 0.75;
 /** On very short screens, after the caption has moved under the figure. */
-const MIN_SCALE_SHORT = 0.66;
+const MIN_SCALE_SHORT = 0.64;
 
 /**
  * Scroll-driven explorable: the figure sticks while short step cards scroll past, and each card switches
