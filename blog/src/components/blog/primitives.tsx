@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { PenLine, X, ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -190,14 +191,16 @@ export function Zoomable({ src, alt, className }: { src: string; alt: string; cl
           <ZoomIn className="size-4" />
         </span>
       </button>
-      {open && (
-        <div role="dialog" aria-label={alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4" onClick={() => setOpen(false)}>
-          <img src={src} alt={alt} className="max-h-full max-w-full rounded-xl object-contain" />
-          <button type="button" className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/15 text-white" aria-label="Close">
-            <X />
-          </button>
-        </div>
-      )}
+      {open &&
+        createPortal(
+          <div role="dialog" aria-label={alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4" onClick={() => setOpen(false)}>
+            <img src={src} alt={alt} className="max-h-full max-w-full rounded-xl object-contain" />
+            <button type="button" className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/15 text-white" aria-label="Close">
+              <X />
+            </button>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
