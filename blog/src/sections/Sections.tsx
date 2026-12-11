@@ -17,7 +17,7 @@ import { FinalPrototype } from "@/figures/FinalPrototype";
 
 export function Problem() {
   return (
-    <Section id="problem" kicker="Why this matters" lede="Follow one patient through the months between two visits.">
+    <Section id="problem" kicker="Why this matters" lede="See what gets lost between one patient’s visits.">
       <Scrolly
         id="memory"
         caption="Maya's twelve weeks between two visits, drawn with illustrative data (not a real patient). Each step changes the picture. Statistics from Morin et al. (2024), Clegg-Kraynok et al. (2023) and Ontario Health (2025)."
@@ -27,12 +27,12 @@ export function Problem() {
             title: "Meet Maya",
             body: (
               <p>
-                Maya is a made-up student with insomnia. She sees her <Term k="pcp">primary care provider</Term> every few months.
+                Maya is a fictional university student with insomnia. She sees her <Term k="pcp">primary care provider</Term> every few months.
               </p>
             ),
           },
           {
-            title: "84 nights pass",
+            title: "84 nights later",
             body: (
               <p>
                 Some nights are fine; some, like an exam week, are terrible. 16.3% of adults in Canada meet the criteria for insomnia disorder <Cite ids="morin2024" />.
@@ -44,7 +44,7 @@ export function Problem() {
             title: "What memory keeps",
             body: (
               <p>
-                Memory keeps the worst and the latest nights, a pattern called <Term k="peakend">peak-end bias</Term> <Cite ids="horwitz2023" />.
+                Research shows memory favours the worst and latest moments, a pattern called <Term k="peakend">peak-end bias</Term> <Cite ids="horwitz2023" />.
               </p>
             ),
           },
@@ -52,7 +52,7 @@ export function Problem() {
             title: "The decision",
             body: (
               <p>
-                From those nights, the provider decides whether to adjust medication or refer Maya to <Term k="cbti">CBT-I</Term>, the first-line treatment <Cite ids="ontario2025" />.
+                From those nights, the provider decides whether to adjust the medication or refer Maya to cognitive behavioural therapy (<Term k="cbti">CBT-I</Term>), the first-line treatment <Cite ids="ontario2025" />.
               </p>
             ),
           },
@@ -69,7 +69,7 @@ export function Problem() {
             tone: "border-primary dark:border-brand",
             body: (
               <p>
-                <b>Primary care providers make insomnia decisions from a few remembered nights instead of the months in between.</b>
+                <b>We focused on university students with insomnia. Patients struggle to recall months of nights, so primary care providers make treatment decisions from a few remembered ones. Patients may feel their care differs from experiences.</b>
               </p>
             ),
           },
@@ -93,7 +93,7 @@ export function Problem() {
               </p>
             ),
           },
-          { title: "No tool fits the visit.", tone: "border-dusk", body: <p>None of the 17 sleep apps and services we reviewed is built for insomnia in a short primary care visit.</p> },
+          { title: "No tool we found fits the visit.", tone: "border-dusk", body: <p>None of the 17 sleep apps and services we reviewed is built for insomnia in a short primary care visit.</p> },
         ]}
       />
     </Section>
