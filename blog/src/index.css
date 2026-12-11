@@ -175,6 +175,50 @@
   --color-night-2: var(--night-2);
 }
 
+/*
+ * Accent palette (blog only). Five families that sit with the night indigo and the moon yellow.
+ * Each family has one job across the post (TONES in blocks.tsx, SOURCE_TONE in primitives.tsx):
+ *   honey     patients and their own words (the moon-yellow side of the app)
+ *   lavender  research, the AI and our teaching team
+ *   dusk      community partners and care providers
+ *   sea       classmates who tested, and the plain code checks
+ *   berry     Demo Day visitors, and what patients take (caffeine, sleep aids)
+ * Parts: solid (chips, dots, borders), on (icon or number on solid), soft (card tint),
+ * line (ring around a soft card), ink (coloured text on soft) and note (a paper sticky note).
+ * Status helpers: good-on, warn-strong (borders and dots for "still open"), warn-on.
+ * .on-night gives always-dark figures the dark values in either theme.
+ * Generated from a palette file and checked for contrast and colour-blind separation.
+ */
+/* palette:start (Moonlit) */
+:root {
+  --lavender: #633e86; --lavender-on: #ffffff; --lavender-soft: #eee3ff; --lavender-line: #d8c5f3; --lavender-ink: #5e3880; --lavender-note: #e1d3fa;
+  --dusk: #4174bf; --dusk-on: #ffffff; --dusk-soft: #e2f0ff; --dusk-line: #b6d6f9; --dusk-ink: #25528e; --dusk-note: #e0f4ff;
+  --sea: #0aa4a3; --sea-on: #22164f; --sea-soft: #e7fcfd; --sea-line: #b2e2e4; --sea-ink: #006263; --sea-note: #ccf2f4;
+  --honey: #efb14e; --honey-on: #22164f; --honey-soft: #fff1db; --honey-line: #f2d39f; --honey-ink: #824c11; --honey-note: #ffecb8;
+  --berry: #a9506c; --berry-on: #ffffff; --berry-soft: #ffebef; --berry-line: #f8c4d0; --berry-ink: #85304d; --berry-note: #ffdce3;
+  --good-on: #ffffff; --warn-strong: #d66d4c; --warn-on: #22164f;
+  --note-ink: #22164f;
+}
+.dark,
+.on-night {
+  --lavender: #9e8ae9; --lavender-on: #22164f; --lavender-soft: rgb(209 201 255 / 0.18); --lavender-line: rgb(158 138 233 / 0.55); --lavender-ink: #ded3ff; --lavender-note: #c9b7e7;
+  --dusk: #4271b7; --dusk-on: #ffffff; --dusk-soft: rgb(92 149 218 / 0.18); --dusk-line: rgb(83 136 205 / 0.65); --dusk-ink: #c3defb; --dusk-note: #bbdbf1;
+  --sea: #29b1b5; --sea-on: #22164f; --sea-soft: rgb(0 187 192 / 0.24); --sea-line: rgb(41 177 181 / 0.5); --sea-ink: #ade8e6; --sea-note: #acdcda;
+  --honey: #f0ba5f; --honey-on: #22164f; --honey-soft: rgb(233 180 82 / 0.22); --honey-line: rgb(240 186 95 / 0.45); --honey-ink: #f4dba5; --honey-note: #e9d29c;
+  --berry: #cb6d7a; --berry-on: #22164f; --berry-soft: rgb(219 102 136 / 0.26); --berry-line: rgb(203 109 122 / 0.55); --berry-ink: #f9ced6; --berry-note: #ebc1ca;
+  --good-on: #22164f; --warn-strong: #ff8a7a; --warn-on: #22164f;
+  --note-ink: #22164f;
+}
+@theme inline {
+  --color-lavender: var(--lavender); --color-lavender-on: var(--lavender-on); --color-lavender-soft: var(--lavender-soft); --color-lavender-line: var(--lavender-line); --color-lavender-ink: var(--lavender-ink); --color-lavender-note: var(--lavender-note);
+  --color-dusk: var(--dusk); --color-dusk-on: var(--dusk-on); --color-dusk-soft: var(--dusk-soft); --color-dusk-line: var(--dusk-line); --color-dusk-ink: var(--dusk-ink); --color-dusk-note: var(--dusk-note);
+  --color-sea: var(--sea); --color-sea-on: var(--sea-on); --color-sea-soft: var(--sea-soft); --color-sea-line: var(--sea-line); --color-sea-ink: var(--sea-ink); --color-sea-note: var(--sea-note);
+  --color-honey: var(--honey); --color-honey-on: var(--honey-on); --color-honey-soft: var(--honey-soft); --color-honey-line: var(--honey-line); --color-honey-ink: var(--honey-ink); --color-honey-note: var(--honey-note);
+  --color-berry: var(--berry); --color-berry-on: var(--berry-on); --color-berry-soft: var(--berry-soft); --color-berry-line: var(--berry-line); --color-berry-ink: var(--berry-ink); --color-berry-note: var(--berry-note);
+  --color-good-on: var(--good-on); --color-warn-strong: var(--warn-strong); --color-warn-on: var(--warn-on); --color-note-ink: var(--note-ink);
+}
+/* palette:end */
+
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { @apply font-sans; scroll-behavior: smooth; scroll-padding-top: 5rem; }

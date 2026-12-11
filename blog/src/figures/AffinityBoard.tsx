@@ -1,6 +1,7 @@
 import { Shuffle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { FAMILY_CLASS, SOURCE_TONE } from "@/components/blog/palette";
 
 type Kind = "interview" | "partner" | "literature";
 type Note = { text: string; kind: Kind; src: string; group: number };
@@ -39,10 +40,12 @@ const NOTES: Note[] = [
   { text: "CBT-I is first-line, yet few patients are referred", kind: "literature", src: "Koffel et al., 2018", group: 4 },
 ];
 
+// Same colour per source as everywhere else in the post (SOURCE_TONE). Notes are paper, so their text stays dark in both themes.
+const kind = (label: string, k: Kind) => ({ label, note: cn(FAMILY_CLASS[SOURCE_TONE[k]].note, "text-note-ink"), dot: FAMILY_CLASS[SOURCE_TONE[k]].solid });
 const KIND: Record<Kind, { label: string; note: string; dot: string }> = {
-  interview: { label: "Interview", note: "bg-sky-100 text-sky-950 dark:bg-sky-300", dot: "bg-sky-400" },
-  partner: { label: "Community partner", note: "bg-amber-100 text-amber-950 dark:bg-amber-200", dot: "bg-amber-400" },
-  literature: { label: "Literature", note: "bg-violet-100 text-violet-950 dark:bg-violet-200", dot: "bg-violet-400" },
+  interview: kind("Interview", "interview"),
+  partner: kind("Community partner", "partner"),
+  literature: kind("Literature", "literature"),
 };
 
 // Deterministic "messy" positions for the ungrouped board.

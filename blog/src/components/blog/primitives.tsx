@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PenLine, X, ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { FAMILY_CLASS, SOURCE_TONE, tint, type SourceKind } from "@/components/blog/palette";
 import { refById } from "@/content/refs";
 import { figNumber, GLOSSARY, tableNumber, type FigId, type TableId } from "@/content/registry";
 import { SECTIONS } from "@/config";
@@ -204,14 +205,7 @@ export function Zoomable({ src, alt, className }: { src: string; alt: string; cl
 export const img = (name: string) => `./img/${name}.webp`;
 
 /** Small "source" chip used inside figures: who or what a piece of evidence came from. */
-export function SourceChip({ kind, children }: { kind: "interview" | "partner" | "literature" | "peer" | "demoday" | "ta"; children: ReactNode }) {
-  const tone = {
-    interview: "bg-sky-100 text-sky-800 dark:bg-sky-400/15 dark:text-sky-200",
-    partner: "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200",
-    literature: "bg-violet-100 text-violet-800 dark:bg-violet-400/15 dark:text-violet-200",
-    peer: "bg-teal-100 text-teal-800 dark:bg-teal-400/15 dark:text-teal-200",
-    demoday: "bg-rose-100 text-rose-800 dark:bg-rose-400/15 dark:text-rose-200",
-    ta: "bg-indigo-100 text-indigo-800 dark:bg-indigo-400/15 dark:text-indigo-200",
-  }[kind];
-  return <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[0.7rem] font-semibold", tone)}>{children}</span>;
+export function SourceChip({ kind, children }: { kind: SourceKind; children: ReactNode }) {
+  const f = SOURCE_TONE[kind];
+  return <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[0.7rem] font-semibold ring-1 ring-inset", tint(f), FAMILY_CLASS[f].line)}>{children}</span>;
 }

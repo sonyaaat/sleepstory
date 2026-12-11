@@ -41,12 +41,12 @@ const CARDS: Side = {
 function List({ title, items, good }: { title: string; items: Point[]; good: boolean }) {
   const Icon = good ? Check : Minus;
   return (
-    <div className={cn("rounded-2xl p-4 ring-1", good ? "bg-good/8 ring-good/25" : "bg-amber-500/8 ring-amber-500/25")}>
+    <div className={cn("rounded-2xl p-4 ring-1", good ? "bg-good/8 ring-good/25" : "bg-warn ring-warn-foreground/20")}>
       <p className={cn("mb-2.5 text-xs font-bold tracking-wider uppercase", good ? "text-good" : "text-warn-foreground")}>{title}</p>
       <ul className="space-y-2.5">
         {items.map((x) => (
           <li key={x.lead} className="flex gap-2.5">
-            <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-white", good ? "bg-good" : "bg-amber-500")}>
+            <span className={cn("mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full", good ? "bg-good text-good-on" : "bg-warn-strong text-warn-on")}>
               <Icon className="size-3" />
             </span>
             <span className="leading-snug">

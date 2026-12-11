@@ -5,13 +5,15 @@ import { Reveal } from "@/components/blog/primitives";
 
 // Visual blocks that break the text into short, scannable pieces. Everything inside data-prose counts as words.
 
+// Accent families from the palette in index.css. Each one keeps one meaning across the post:
+// honey = patients, lavender = research and the AI, dusk = partners and providers, sea = testers and code checks, berry = Demo Day.
 export const TONES = {
   brand: { card: "bg-brand-soft ring-brand/40", icon: "bg-brand text-brand-foreground", border: "border-brand" },
-  violet: { card: "bg-violet-50 ring-violet-200 dark:bg-violet-400/10 dark:ring-violet-400/30", icon: "bg-violet-500 text-white", border: "border-violet-500" },
-  sky: { card: "bg-sky-50 ring-sky-200 dark:bg-sky-400/10 dark:ring-sky-400/30", icon: "bg-sky-500 text-white", border: "border-sky-500" },
-  teal: { card: "bg-teal-50 ring-teal-200 dark:bg-teal-400/10 dark:ring-teal-400/30", icon: "bg-teal-600 text-white", border: "border-teal-500" },
-  rose: { card: "bg-rose-50 ring-rose-200 dark:bg-rose-400/10 dark:ring-rose-400/30", icon: "bg-rose-500 text-white", border: "border-rose-500" },
-  amber: { card: "bg-amber-50 ring-amber-200 dark:bg-amber-400/10 dark:ring-amber-400/30", icon: "bg-amber-500 text-white", border: "border-amber-500" },
+  honey: { card: "bg-honey-soft ring-honey-line", icon: "bg-honey text-honey-on", border: "border-honey" },
+  lavender: { card: "bg-lavender-soft ring-lavender-line", icon: "bg-lavender text-lavender-on", border: "border-lavender" },
+  dusk: { card: "bg-dusk-soft ring-dusk-line", icon: "bg-dusk text-dusk-on", border: "border-dusk" },
+  sea: { card: "bg-sea-soft ring-sea-line", icon: "bg-sea text-sea-on", border: "border-sea" },
+  berry: { card: "bg-berry-soft ring-berry-line", icon: "bg-berry text-berry-on", border: "border-berry" },
   night: { card: "bg-night text-white ring-white/10", icon: "bg-brand text-brand-foreground", border: "border-brand" },
 } as const;
 export type Tone = keyof typeof TONES;
@@ -50,7 +52,7 @@ export function Path({ steps }: { steps: { label: ReactNode; sub?: ReactNode; to
     <ol className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
       {steps.map((s, i) => (
         <li key={i} className="flex flex-1 items-center gap-2">
-          <div className={cn("h-full flex-1 rounded-2xl p-3 ring-1", TONES[s.tone ?? "violet"].card)}>
+          <div className={cn("h-full flex-1 rounded-2xl p-3 ring-1", TONES[s.tone ?? "lavender"].card)}>
             <p className="font-bold leading-snug">{s.label}</p>
             {s.sub && <p className="mt-0.5 text-sm text-muted-foreground">{s.sub}</p>}
           </div>
@@ -61,7 +63,7 @@ export function Path({ steps }: { steps: { label: ReactNode; sub?: ReactNode; to
   );
 }
 
-export function StatCard({ big, label, tone = "violet", icon: Icon, children }: { big: ReactNode; label: ReactNode; tone?: Tone; icon?: LucideIcon; children?: ReactNode }) {
+export function StatCard({ big, label, tone = "lavender", icon: Icon, children }: { big: ReactNode; label: ReactNode; tone?: Tone; icon?: LucideIcon; children?: ReactNode }) {
   const t = TONES[tone];
   return (
     <div className={cn("flex flex-col rounded-3xl p-5 ring-1", t.card)}>

@@ -135,7 +135,7 @@ export function StakeholderMap({ step = 0 }: { step?: number }) {
         <dl className="mt-4 space-y-2">
           <Row label="Role" tone="border-primary dark:border-brand" labelTone="text-primary dark:text-brand" text={node.how} />
           <Row label="What they gain" tone="border-good" labelTone="text-good" text={node.gain} />
-          <Row label="What it costs them" tone="border-amber-500" labelTone="text-warn-foreground" text={node.cost} />
+          <Row label="What it costs them" tone="border-warn-strong" labelTone="text-warn-foreground" text={node.cost} />
         </dl>
         <p className="mt-4 text-xs text-muted-foreground">Tap or hover a circle on the map.</p>
       </div>

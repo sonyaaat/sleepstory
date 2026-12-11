@@ -435,7 +435,7 @@ export function Timeline({
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border-l-4 border-sky-500 bg-surface-2 px-4 py-3">
+          <div className="rounded-2xl border-l-4 border-lavender bg-surface-2 px-4 py-3">
             <p className="text-[0.65rem] font-bold tracking-wider text-muted-foreground uppercase">
               Why
             </p>

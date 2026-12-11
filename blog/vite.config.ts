@@ -8,4 +8,7 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+  // Tailwind runs through the Vite plugin above. An empty PostCSS config stops Vite from picking up
+  // the app's postcss.config.mjs one folder up, which is written for Next.js and breaks this build.
+  css: { postcss: {} },
 });

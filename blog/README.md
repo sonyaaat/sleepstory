@@ -20,6 +20,7 @@ npm run build      # static site in dist/
 | Interactive figures | `src/figures/*.tsx` |
 | Scroll-driven steps (sticky figure + step cards) | `src/components/blog/Scrolly.tsx` |
 | Coloured text blocks (callouts, ✓/✗ panels, cards) | `src/components/blog/blocks.tsx` |
+| Accent colours (one meaning per colour, light and dark values) | `src/index.css` (palette block), `src/components/blog/palette.ts` |
 | iPhone 15 Pro Max frame for screenshots | `src/components/blog/PhoneFrame.tsx` |
 | Images (WebP, made from the notebook and the app's screenshots) | `public/img/` |
 | Draft switch, links, team, word targets | `src/config.ts` |

@@ -2,15 +2,17 @@ import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, ChevronDown, CircleDot, GraduationCap, ImageIcon, Megaphone, Users, type LucideIcon } from "lucide-react";
 import { MoonMark } from "@/components/blog/chrome";
 import { cn } from "@/lib/utils";
+import { solid, SOURCE_TONE } from "@/components/blog/palette";
 import { FigRef, img, SourceChip, Todo, Zoomable } from "@/components/blog/primitives";
 import { Phone } from "@/components/blog/PhoneFrame";
 
 type Speaker = "peer" | "ta" | "demo" | "partner";
+// Same colour per source as the source chips (SOURCE_TONE).
 const SPEAKER: Record<Speaker, { name: string; icon: LucideIcon; tone: string }> = {
-  peer: { name: "Classmate", icon: Users, tone: "bg-teal-500 text-white" },
-  ta: { name: "Teaching assistant", icon: GraduationCap, tone: "bg-violet-500 text-white" },
-  demo: { name: "Demo Day visitor", icon: Megaphone, tone: "bg-rose-500 text-white" },
-  partner: { name: "Community partner", icon: Users, tone: "bg-amber-500 text-white" },
+  peer: { name: "Classmate", icon: Users, tone: solid(SOURCE_TONE.peer) },
+  ta: { name: "Teaching assistant", icon: GraduationCap, tone: solid(SOURCE_TONE.ta) },
+  demo: { name: "Demo Day visitor", icon: Megaphone, tone: solid(SOURCE_TONE.demoday) },
+  partner: { name: "Community partner", icon: Users, tone: solid(SOURCE_TONE.partner) },
 };
 type Line = { who: Speaker; said: string; good?: boolean; reply?: string; open?: boolean };
 
@@ -228,7 +230,7 @@ export function FeedbackTable({ step = 0, go }: { step?: number; go?: (i: number
                 <span className="text-xs text-muted-foreground">{r.who}</span>
               </div>
               <p className="mt-2 text-lg leading-snug font-bold">{r.said}</p>
-              <div className={cn("mt-3 rounded-xl border-l-4 px-3.5 py-2.5", isDone(r) ? "border-good bg-good/8" : "border-amber-500 bg-amber-500/8")}>
+              <div className={cn("mt-3 rounded-xl border-l-4 px-3.5 py-2.5", isDone(r) ? "border-good bg-good/8" : "border-warn-strong bg-warn")}>
                 <span className={cn("inline-flex rounded-full px-2 py-0.5 text-xs font-bold", STATUS_TONE[r.status])}>{r.status}</span>
                 <p className="mt-1.5 text-base leading-snug">{r.did}</p>
               </div>
@@ -343,7 +345,7 @@ export function GoalsScorecard({ step = 0, go, todo }: { step?: number; go?: (i:
           <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Goal at the start · from our {g.from.toLowerCase()}</p>
           <p className="mt-1 text-xl leading-snug font-bold">{g.goal}</p>
         </div>
-        <div className="rounded-2xl border-l-4 border-sky-500 bg-surface-2 p-4">
+        <div className="rounded-2xl border-l-4 border-lavender bg-surface-2 p-4">
           <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Where we ended</p>
           <p className="mt-1 text-base leading-snug">{g.now}</p>
         </div>

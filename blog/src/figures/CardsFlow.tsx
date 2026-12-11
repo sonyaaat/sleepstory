@@ -267,7 +267,7 @@ const PILES = [
   {
     k: "Didn't help",
     icon: X,
-    tone: "bg-rose-500/10 text-rose-700 ring-rose-500/25 dark:text-rose-300",
+    tone: "bg-warn text-warn-foreground ring-warn-foreground/20",
     cards: ["blue"],
   },
   {

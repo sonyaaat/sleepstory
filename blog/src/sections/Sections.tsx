@@ -83,17 +83,17 @@ export function Problem() {
         graphicIsText={false}
         graphic={(step, go) => <WhyChose step={step} go={go} />}
         steps={[
-          { title: "It is close to us.", tone: "border-violet-500", body: <p>As students, we know how easily sleep slips around exams and deadlines.</p> },
+          { title: "It is close to us.", tone: "border-honey", body: <p>As students, we know how easily sleep slips around exams and deadlines.</p> },
           {
             title: "It is common.",
-            tone: "border-sky-500",
+            tone: "border-lavender",
             body: (
               <p>
                 Just over 20% of adults in Ontario report trouble falling or staying asleep <Cite ids="ontario2025" />.
               </p>
             ),
           },
-          { title: "No tool fits the visit.", tone: "border-teal-500", body: <p>None of the 17 sleep apps and services we reviewed is built for insomnia in a short primary care visit.</p> },
+          { title: "No tool fits the visit.", tone: "border-dusk", body: <p>None of the 17 sleep apps and services we reviewed is built for insomnia in a short primary care visit.</p> },
         ]}
       />
     </Section>
@@ -137,16 +137,16 @@ export function Inquiry() {
       <Blocks wide>
         <CardGrid
           items={[
-            { icon: BookOpen, tone: "violet", title: "6 database searches + 17 products", body: "Literature research in Scopus and PitchBook on recall bias, wearable accuracy and access to CBT-I, plus a review of existing sleep apps and services." },
+            { icon: BookOpen, tone: "lavender", title: "6 database searches + 17 products", body: "Literature research in Scopus and PitchBook on recall bias, wearable accuracy and access to CBT-I, plus a review of existing sleep apps and services." },
             {
               icon: MessagesSquare,
-              tone: "sky",
+              tone: "honey",
               title: "3 patient interviews",
               body: "Young adults with sleep problems, ages 21, 21 and 23, about their nights, visits and tracking. Notes were anonymised.",
             },
             {
               icon: Users,
-              tone: "amber",
+              tone: "dusk",
               title: "4 community partners",
               body: (
                 <>
@@ -355,16 +355,16 @@ export function Iteration() {
           { title: "1 · Maya tells her night", body: <p>She speaks, types or taps her answers, in about 15 seconds.</p> },
           {
             title: "2 · AI sorts the words",
-            tone: "border-violet-500",
+            tone: "border-lavender",
             body: (
               <p>
                 A <Term k="selfhosted">self-hosted</Term> language model sorts her words into the fields of a standard sleep diary. This is the AI's only job, and it never guesses what she didn't say.
               </p>
             ),
           },
-          { title: "3 · Code checks", tone: "border-teal-500", body: <p>Plain code checks every answer: values in range, times that add up, notes that match her words exactly.</p> },
+          { title: "3 · Code checks", tone: "border-sea", body: <p>Plain code checks every answer: values in range, times that add up, notes that match her words exactly.</p> },
           { title: "4 · Maya confirms", body: <p>She confirms approximate answers with ✓, fixes anything wrong or answers “I don't know”, and always rates her own sleep.</p> },
-          { title: "5 · Code calculates", tone: "border-teal-500", body: <p>Every number the provider sees is calculated by code from confirmed answers. The AI never diagnoses.</p> },
+          { title: "5 · Code calculates", tone: "border-sea", body: <p>Every number the provider sees is calculated by code from confirmed answers. The AI never diagnoses.</p> },
           { title: "6 · Maya shares", body: <p>Nothing reaches the provider until she taps Approve & share, and she can stop sharing at any time.</p> },
                   { title: "Cards 1 · Start small", body: <p>Pick one or two cards that fit your life.</p> },
           { title: "Cards 2 · Read and learn", body: <p>The front names one small habit. The back says why it may help and links it to something you already do.</p> },
@@ -492,10 +492,9 @@ export function Reflection() {
         steps={[
           { title: "What we learned", body: <p>Three lessons we will take into our next project.</p> },
           { title: "What we'd do differently", body: <p>Three changes to how we would work next time.</p> },
-          { title: "Next 1 · Test the summary", body: <p>Campus health providers try the summary.</p> },
-          { title: "Next 2 · Usability test", body: <p>Older adults try the app.</p> },
-          { title: "Next 3 · Privacy review", body: <p>A privacy review, with hosting in Canada.</p> },
-          { title: "Next 4 · Add French", tone: "border-primary dark:border-brand", body: <p>Finally, a second language.</p> },
+          { title: "Next 1 · Test the summary", tone: "border-dusk", body: <p>Campus health providers try the summary.</p> },
+          { title: "Next 2 · Usability test", tone: "border-sea", body: <p>Older adults try the app.</p> },
+          { title: "Next 3 · Privacy review", tone: "border-lavender", body: <p>A privacy review, with hosting in Canada.</p> },
         ]}
         graphic={(step, go) => (
             <LookingBack
@@ -504,15 +503,15 @@ export function Reflection() {
               pick={Math.max(0, step - 2)}
               onPick={(i) => go(2 + i)}
             lessons={[
-              { icon: Target, tone: "violet", lead: "Picking one condition helped.", text: "Once we chose insomnia, we knew who to talk to, which sleep diary to use and what the provider has to decide." },
-              { icon: Eye, tone: "teal", lead: "Watching people use it taught us more than asking them.", text: "When classmates tried the app on their own, we saw problems we had missed, like nowhere to log melatonin." },
-              { icon: Bot, tone: "sky", lead: "The AI should do less.", text: "At first the AI was going to write the summary. After technical consultants pushed back, it only sorts the patient's words; code does the rest." },
+              { icon: Target, tone: "honey", lead: "Picking one condition helped.", text: "Once we chose insomnia, we knew who to talk to, which sleep diary to use and what the provider has to decide." },
+              { icon: Eye, tone: "sea", lead: "Watching people use it taught us more than asking them.", text: "When classmates tried the app on their own, we saw problems we had missed, like nowhere to log melatonin." },
+              { icon: Bot, tone: "lavender", lead: "The AI should do less.", text: "At first the AI was going to write the summary. After technical consultants pushed back, it only sorts the patient's words; code does the rest." },
             ]}
             swaps={[
-              { icon: Stethoscope, tone: "rose", now: "We never talked to a primary care provider.", next: "Talk to providers from the start." },
+              { icon: Stethoscope, tone: "dusk", now: "We never talked to a primary care provider.", next: "Talk to providers from the start." },
               {
                 icon: Timer,
-                tone: "amber",
+                tone: "honey",
                 now: (
                   <>
                     Our first ideas came before we looked closely at the interviews.
@@ -520,13 +519,12 @@ export function Reflection() {
                 ),
                 next: "Go through the interviews first, then brainstorm.",
               },
-              { icon: Moon, tone: "violet", now: "Classmates tried each version for a few minutes.", next: "Ask people with insomnia to use it for at least two weeks." },
+              { icon: Moon, tone: "sea", now: "Classmates tried each version for a few minutes.", next: "Ask people with insomnia to use it for at least two weeks." },
             ]}
             next={[
-              { label: "Test the summary", sub: "with campus health providers", tone: "violet", why: "No provider has read a Sleep Snapshot in a real visit yet." },
-              { label: "Usability test", sub: "with older adults", tone: "teal", why: "Demo Day visitors worried older adults may find it hard." },
-              { label: "Privacy review", sub: "under PHIPA, hosted in Canada", tone: "rose", why: "Sleep and medicine data are sensitive." },
-              { label: "Add French", sub: "the app is English only for now", tone: "amber", why: "The app works in English only." },
+              { label: "Test the summary", sub: "with campus health providers", tone: "dusk", why: "No provider has read a Sleep Snapshot in a real visit yet." },
+              { label: "Usability test", sub: "with older adults", tone: "sea", why: "Demo Day visitors worried older adults may find it hard." },
+              { label: "Privacy review", sub: "under PHIPA, hosted in Canada", tone: "lavender", why: "Sleep and medicine data are sensitive." },
             ]}
             footer={
               <p>

@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 import { TONES, type Tone } from "@/components/blog/blocks";
 
 const REASONS: { icon: typeof Heart; tone: Tone; lead: string; text: string }[] = [
-  { icon: Heart, tone: "violet", lead: "It is close to us", text: "As students, we know how easily sleep slips around exams and deadlines." },
-  { icon: Users, tone: "sky", lead: "It is common", text: "Just over 20% of adults in Ontario report trouble falling or staying asleep (Ontario Health, 2025)." },
-  { icon: SearchX, tone: "teal", lead: "No tool fits the visit", text: "None of the 17 sleep apps and services we reviewed is built for insomnia in a short primary care visit." },
+  { icon: Heart, tone: "honey", lead: "It is close to us", text: "As students, we know how easily sleep slips around exams and deadlines." },
+  { icon: Users, tone: "lavender", lead: "It is common", text: "Just over 20% of adults in Ontario report trouble falling or staying asleep (Ontario Health, 2025)." },
+  { icon: SearchX, tone: "dusk", lead: "No tool fits the visit", text: "None of the 17 sleep apps and services we reviewed is built for insomnia in a short primary care visit." },
 ];
 
 /** The three reasons stack up one by one; the current one is lit. Decorative: the words are in the step cards. */

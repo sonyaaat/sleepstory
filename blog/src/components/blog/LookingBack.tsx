@@ -7,6 +7,9 @@ type Lesson = { icon: LucideIcon; tone: Tone; lead: string; text: ReactNode };
 type Swap = { icon: LucideIcon; tone: Tone; now: ReactNode; next: ReactNode };
 type Step = { label: string; sub: string; tone: Tone; why: ReactNode };
 
+// Next steps sit in one row on wider screens, one column per step (written out so Tailwind keeps the classes).
+const NEXT_COLS: Record<number, string> = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" };
+
 /**
  * Reflection in three tabs: what we learned, what we'd do differently, what comes next.
  * Hidden tabs stay in the page (display: none), so every word still counts and prints.
@@ -67,8 +70,9 @@ export function LookingBack({ lessons, swaps, next, footer, tab = 0, onTab, pick
       </div>
 
       <div className={cn("mt-5 print:block", tab === 2 ? "animate-in fade-in" : "hidden")}>
-        <ol className="relative grid gap-3 sm:grid-cols-4" role="tablist" aria-label="Next steps">
-          <div className="absolute top-6 right-[12%] left-[12%] hidden h-0.5 bg-border sm:block" aria-hidden="true" />
+        <ol className={cn("relative grid gap-3", NEXT_COLS[next.length] ?? "sm:grid-cols-4")} role="tablist" aria-label="Next steps">
+          {/* The line joins the first and last dots: it starts and ends half a column in. */}
+          <div className="absolute top-6 hidden h-0.5 bg-border sm:block" style={{ left: `${50 / next.length}%`, right: `${50 / next.length}%` }} aria-hidden="true" />
           {next.map((s, i) => (
             <li key={s.label} className="relative">
               <button

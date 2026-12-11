@@ -1,22 +1,24 @@
 import { useState } from "react";
 import { BedDouble, Bot, Calculator, Check, Clock, Coffee, Hourglass, MessageSquareText, Moon, Pill, Share2, ShieldCheck, Smartphone, Sunrise, UserCheck, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { solid, tint, type Family } from "@/components/blog/palette";
 import { img, Zoomable } from "@/components/blog/primitives";
 import { Phone } from "@/components/blog/PhoneFrame";
 
-type Field = { id: string; label: string; value: string; icon: LucideIcon; tone: string; group: "diary" | "extra" | "provider"; unsure?: boolean };
+type Field = { id: string; label: string; value: string; icon: LucideIcon; tone: Family; group: "diary" | "extra" | "provider"; unsure?: boolean };
 
 // The story is the one testers type in the prototype's Task 1; the fields are what the app shows for it.
+// Colours group the fields: the night (lavender), the morning (honey), what she took (berry), her habit card (sea) and the note for her provider (dusk).
 const FIELDS: Field[] = [
-  { id: "bed", label: "Got into bed", value: "12:30 am", icon: BedDouble, tone: "bg-indigo-100 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-200", group: "diary", unsure: true },
-  { id: "latency", label: "Time to fall asleep", value: "about 1 h", icon: Hourglass, tone: "bg-sky-100 text-sky-700 dark:bg-sky-400/20 dark:text-sky-200", group: "diary", unsure: true },
-  { id: "wakes", label: "Woke up in the night", value: "2 times", icon: Moon, tone: "bg-violet-100 text-violet-700 dark:bg-violet-400/20 dark:text-violet-200", group: "diary" },
-  { id: "waso", label: "Awake during the night", value: "about 20 min", icon: Clock, tone: "bg-violet-100 text-violet-700 dark:bg-violet-400/20 dark:text-violet-200", group: "diary", unsure: true },
-  { id: "wake", label: "Wake-up time", value: "8:15 am", icon: Sunrise, tone: "bg-orange-100 text-orange-700 dark:bg-orange-400/20 dark:text-orange-200", group: "diary" },
-  { id: "caffeine", label: "Late caffeine", value: "energy drink", icon: Coffee, tone: "bg-teal-100 text-teal-700 dark:bg-teal-400/20 dark:text-teal-200", group: "extra" },
-  { id: "phone", label: "Block Blue Light card", value: "not this time", icon: Smartphone, tone: "bg-teal-100 text-teal-700 dark:bg-teal-400/20 dark:text-teal-200", group: "extra" },
-  { id: "pill", label: "Sleep aid", value: "melatonin", icon: Pill, tone: "bg-rose-100 text-rose-700 dark:bg-rose-400/20 dark:text-rose-200", group: "extra" },
-  { id: "note", label: "For your provider", value: "“a really bad headache”", icon: MessageSquareText, tone: "bg-blue-100 text-blue-700 dark:bg-blue-400/20 dark:text-blue-200", group: "provider" },
+  { id: "bed", label: "Got into bed", value: "12:30 am", icon: BedDouble, tone: "lavender", group: "diary", unsure: true },
+  { id: "latency", label: "Time to fall asleep", value: "about 1 h", icon: Hourglass, tone: "lavender", group: "diary", unsure: true },
+  { id: "wakes", label: "Woke up in the night", value: "2 times", icon: Moon, tone: "lavender", group: "diary" },
+  { id: "waso", label: "Awake during the night", value: "about 20 min", icon: Clock, tone: "lavender", group: "diary", unsure: true },
+  { id: "wake", label: "Wake-up time", value: "8:15 am", icon: Sunrise, tone: "honey", group: "diary" },
+  { id: "caffeine", label: "Late caffeine", value: "energy drink", icon: Coffee, tone: "berry", group: "extra" },
+  { id: "phone", label: "Block Blue Light card", value: "not this time", icon: Smartphone, tone: "sea", group: "extra" },
+  { id: "pill", label: "Sleep aid", value: "melatonin", icon: Pill, tone: "berry", group: "extra" },
+  { id: "note", label: "For your provider", value: "“a really bad headache”", icon: MessageSquareText, tone: "dusk", group: "provider" },
 ];
 
 const STORY: (string | [string, string])[] = [
@@ -50,7 +52,8 @@ export const AI_STEPS: { who: "Patient" | "AI" | "Code"; title: string; icon: Lu
   { who: "Patient", title: "Approves & shares", icon: Share2 },
 ];
 
-const WHO_TONE = { Patient: "bg-brand text-brand-foreground", AI: "bg-violet-500 text-white", Code: "bg-teal-600 text-white" };
+// Who does each step: the patient (moon yellow, as in the app), the AI (lavender) or plain code (sea).
+const WHO_TONE = { Patient: "bg-brand text-brand-foreground", AI: solid("lavender"), Code: solid("sea") };
 const FACES = ["Very poor", "Poor", "Fair", "Good", "Very good"];
 
 export function StoryToDiary({ step = 1, go }: { step?: number; go?: (i: number) => void }) {
@@ -58,7 +61,7 @@ export function StoryToDiary({ step = 1, go }: { step?: number; go?: (i: number)
   const field = (id: string) => FIELDS.find((f) => f.id === id)!;
   const sorted = step >= 1;
   return (
-    <div className="overflow-hidden rounded-3xl bg-night text-white shadow-xl">
+    <div className="on-night overflow-hidden rounded-3xl bg-night text-white shadow-xl">
       {/* who does what */}
       <ol className="grid grid-cols-6 gap-1.5 border-b border-white/10 bg-night-2 p-3">
         {AI_STEPS.map((s, i) => {
@@ -91,7 +94,7 @@ export function StoryToDiary({ step = 1, go }: { step?: number; go?: (i: number)
                   onFocus={() => setHover(part[1])}
                   className={cn(
                     "rounded-md px-0.5 text-inherit transition-colors duration-500",
-                    sorted ? cn(field(part[1]).tone, hover === part[1] && "ring-2 ring-brand") : "bg-transparent",
+                    sorted ? cn(tint(field(part[1]).tone), hover === part[1] && "ring-2 ring-brand") : "bg-transparent",
                   )}
                   style={{ transitionDelay: sorted && step === 1 ? `${i * 60}ms` : "0ms" }}
                 >
@@ -104,7 +107,7 @@ export function StoryToDiary({ step = 1, go }: { step?: number; go?: (i: number)
             <ul className="mt-3 space-y-1.5 text-sm animate-in fade-in">
               {["Values in range (no 30-hour nights)", "Times add up (asleep after bed)", "Notes match the story word for word"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <span className="flex size-5 items-center justify-center rounded-full bg-teal-500 text-white">
+                  <span className={cn("flex size-5 items-center justify-center rounded-full", solid("sea"))}>
                     <Check className="size-3" />
                   </span>
                   {t}
@@ -142,13 +145,13 @@ export function StoryToDiary({ step = 1, go }: { step?: number; go?: (i: number)
                       className={cn("flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 transition-all duration-500", hover === f.id && "bg-white/15", !sorted && "opacity-30")}
                       style={{ transitionDelay: step === 1 ? `${i * 90}ms` : "0ms" }}
                     >
-                      <span className={cn("flex size-6 items-center justify-center rounded-lg", f.tone)}>
+                      <span className={cn("flex size-6 items-center justify-center rounded-lg", tint(f.tone))}>
                         <Icon className="size-3.5" />
                       </span>
                       <span className="flex-1 text-[0.82rem] text-white/80">{f.label}</span>
                       <span className="text-[0.85rem] font-semibold">{sorted ? f.value : "…"}</span>
                       <span className="flex w-12 justify-end">
-                        {step === 2 && <span className="rounded-full bg-teal-500/90 px-1.5 text-[0.6rem] font-bold">checked</span>}
+                        {step === 2 && <span className={cn("rounded-full px-1.5 text-[0.6rem] font-bold", solid("sea"))}>checked</span>}
                         {step === 3 && f.unsure && (
                           <span className="flex size-5 items-center justify-center rounded-full bg-brand text-brand-foreground">
                             <Check className="size-3" />
