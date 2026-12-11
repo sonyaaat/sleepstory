@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Building2, GraduationCap, HeartHandshake, Lock, Stethoscope, Users, type LucideIcon } from "lucide-react";
+import { Building2, GraduationCap, HandHeart, HeartHandshake, Stethoscope, Users, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Node = { id: string; name: string; who: string; icon: LucideIcon; ring: "direct" | "indirect"; angle: number; how: string; gain: string; cost: string };
@@ -8,8 +8,8 @@ type Node = { id: string; name: string; who: string; icon: LucideIcon; ring: "di
 const NODES: Node[] = [
   {
     id: "patients",
-    name: "Patients",
-    who: "Students and young adults with insomnia",
+    name: "Students",
+    who: "University students and young adults with insomnia",
     icon: GraduationCap,
     ring: "direct",
     angle: 200,
@@ -40,48 +40,37 @@ const NODES: Node[] = [
     cost: "None directly; more referrals could lengthen their waitlists.",
   },
   {
-    id: "staff",
-    name: "Clinic staff",
-    who: "Medical office assistants",
-    icon: Building2,
-    ring: "indirect",
-    angle: 105,
-    how: "Would help patients get started and route incoming reports.",
-    gain: "No new software: the Snapshot is a single page.",
-    cost: "New tasks: onboarding patients and handling patient-generated data.",
-  },
-  {
     id: "family",
     name: "Family members",
-    who: "Parents, partners, caregivers",
+    who: "Parents and partners",
     icon: Users,
     ring: "indirect",
-    angle: 150,
+    angle: 235,
     how: "Often notice bad nights and help patients remember them.",
     gain: "Less need to be the patient's memory.",
     cost: "Habit changes, like screens off at night, can affect a shared home.",
   },
   {
-    id: "privacy",
-    name: "Privacy officers",
-    who: "Under Ontario's PHIPA",
-    icon: Lock,
+    id: "caregivers",
+    name: "Caregivers",
+    who: "People who support someone with insomnia",
+    icon: HandHeart,
     ring: "indirect",
-    angle: 235,
-    how: "Decide how sleep and medication data may be stored and shared.",
-    gain: "A design that keeps data in Canada and shares only with consent.",
-    cost: "A privacy review before any real use.",
+    angle: 125,
+    how: "Support someone whose poor sleep shapes their days.",
+    gain: "Better sleep for the person they support.",
+    cost: "Poor sleep can affect their own routines, relationships and well-being.",
   },
   {
-    id: "funders",
-    name: "Campus health clinic",
-    who: "Our proposed first pilot site",
+    id: "clinics",
+    name: "Campus health clinics",
+    who: "And the broader healthcare system",
     icon: Building2,
     ring: "indirect",
-    angle: 345,
-    how: "Would fund a pilot and hand out the cards.",
-    gain: "More useful visits for the same appointment time.",
-    cost: "Hosting, maintenance and printing costs.",
+    angle: 55,
+    how: "Provide the primary care visits where insomnia is managed.",
+    gain: "Stronger patient-provider communication and better-informed insomnia decisions.",
+    cost: "Short visits that depend on what patients remember.",
   },
 ];
 

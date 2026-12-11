@@ -102,7 +102,7 @@ export function Problem() {
 
 export function Stakeholders() {
   return (
-    <Section id="stakeholders" kicker="Who is affected" lede="Two groups use the solutions; five more feel their effects.">
+    <Section id="stakeholders" kicker="Who is affected">
       <Scrolly
         id="stakeholders"
         graphicWidth="normal"
@@ -110,19 +110,17 @@ export function Stakeholders() {
         graphic={(step) => <StakeholderMap step={step} />}
         steps={[
           {
-            title: "Direct: patients",
-            body: <p>Students and young adults with insomnia log their nights or try the habit cards. They gain a visit based on all their nights, so either option must cost them little more than a minute a day.</p>,
+            title: "Direct: university students and young adults",
+            body: <p>Young adults and university students experiencing insomnia are primary stakeholders. These individuals are directly affected due to having busy schedules and difficulty recalling past sleep habits which can make it challenging to communicate their experiences and constantly track their sleep.</p>,
           },
           {
             title: "Direct: primary care providers",
-            body: <p>Family physicians and nurse practitioners read a one-page summary before the visit. They gain a clearer picture but must be able to trust it.</p>,
+            body: <p>Primary care providers are direct stakeholders since they mainly rely on the patient’s ability to recall issues when it comes to assessing sleep concerns and deciding treatment directions.</p>,
           },
           {
-            title: "Indirect: five more groups",
+            title: "Indirect stakeholders",
             body: (
-              <p>
-                CBT-I therapists receive better-informed referrals. Clinic staff handle setup and reports. Family members help patients remember bad nights. Privacy officers apply Ontario's health privacy law, <Term k="phipa">PHIPA</Term>. A campus health clinic, our proposed pilot site, would pay for it. Tap any circle to see what each group gains and gives up.
-              </p>
+              <p>Indirect stakeholders include therapists that provide treatment for ongoing sleep difficulties, such as Cognitive Behavioral Therapy for Insomnia (CBT-I). These individuals may highly benefit from improved patient information, specifically on daily sleep habits and long-term progress over time. Family members and caregivers are indirectly affected since an individual’s sleep habits can also unknowingly influence daily routines, relationships and overall well-being. Lastly, campus health clinics and broader healthcare systems may benefit greatly from strengthened patient-provider communication with informed decision-making practices for insomnia management.</p>
             ),
           },
         ]}
