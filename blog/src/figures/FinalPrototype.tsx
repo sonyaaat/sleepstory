@@ -11,7 +11,7 @@ export function FinalPrototype() {
   const [live, setLive] = useState(false);
   return (
     <div className="grid items-center gap-8 rounded-3xl bg-night p-6 text-white sm:p-10 md:grid-cols-[22rem_1fr]">
-      <div className="mx-auto w-full max-w-[22rem]">
+      <div className="mx-auto w-full max-w-[min(22rem,calc((100vh-7.5rem)*0.48))]">
         <PhoneFrame top={SCREENS["final-start"].top}>
           <div className="absolute inset-x-0 top-[6.2%] bottom-0" style={{ background: SCREENS["final-start"].bottom }}>
             {live ? (
