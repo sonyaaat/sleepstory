@@ -468,8 +468,8 @@ export function TextCuts({ step = 0, go }: { step?: number; go?: (i: number) => 
     <div className="rounded-3xl bg-surface-2 p-4 ring-1 ring-border/60 sm:p-6">
       <div className="space-y-2">
         {(["app", "cards"] as const).map((k) => (
-          <div key={k} className="flex items-center gap-1.5" role="tablist" aria-label={k === "app" ? "App screens" : "Card changes"}>
-            <span className={cn("flex w-36 shrink-0 items-center gap-1.5 text-sm font-bold", c.kind !== k && "text-muted-foreground")}>
+          <div key={k} className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label={k === "app" ? "App screens" : "Card changes"}>
+            <span className={cn("flex w-full shrink-0 items-center gap-1.5 text-sm font-bold sm:w-36", c.kind !== k && "text-muted-foreground")}>
               {k === "app" ? <Smartphone className="size-4" /> : <Layers className="size-4" />}
               {k === "app" ? "SleepSnap app" : "Sleep Habit Cards"}
             </span>
