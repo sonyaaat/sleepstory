@@ -211,11 +211,14 @@ const STAGES: Stage[] = [
       changes: [
         "Symbols so colour is not the only cue",
         "QR code to evidence and instructions",
+        "Lighter coloured sleep habit cards",
       ],
       because: (
         <>
           <SourceChip kind="demoday">Demo Day</SourceChip>: colour-blind users;
           “include a way to get more info”.
+          <br />
+          Better contrast makes the cards easier to read.
         </>
       ),
     },
