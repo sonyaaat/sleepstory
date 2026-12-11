@@ -327,7 +327,16 @@ export function Iteration() {
           },
           {
             title: "Final cards",
-            body: <p>After Demo Day: a <b>star</b> for colour-blind users and a <b>QR code</b> to the research.</p>,
+            body: (
+              <>
+                <p>After Demo Day: a <b>star</b> for colour-blind users and a <b>QR code</b> to the research. We also:</p>
+                <ul>
+                  <li>altered background colours by making them lighter for cards that may seem harder to read</li>
+                  <li>slightly increased the font size</li>
+                  <li>reduced the colours of the small decorative icons</li>
+                </ul>
+              </>
+            ),
           },
         ]}
       />
